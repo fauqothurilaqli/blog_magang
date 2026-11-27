@@ -82,20 +82,19 @@ const teamMembers = [
         </a>
       </div>
 
-      <!-- 3D Curved Card Showcase -->
-      <div class="perspective-stage mt-12 sm:mt-16 flex items-center justify-center gap-3 sm:gap-5 px-2 overflow-x-auto pb-4">
+      <!-- 3D Curved Card Showcase (Grid on Mobile/Tablet, 3D Arc on Desktop) -->
+      <div class="perspective-stage mt-12 sm:mt-16 grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 xl:flex xl:items-center xl:justify-center xl:gap-5">
         <!-- Card 1: Awal Perjalanan (Putih — Timeline awal) -->
         <a
           href="/logbook"
-          class="hidden xl:flex flex-col justify-between w-44 h-44 shrink-0 rounded-2xl bg-white text-[#18221c] p-4 text-left shadow-lg hover:-translate-y-1 transition-transform"
-          style="transform: rotateY(24deg) scale(0.9);"
+          class="hero-tilt-l2 flex flex-col justify-between w-full min-h-[156px] xl:w-44 xl:h-44 shrink-0 rounded-2xl bg-white text-[#18221c] p-4 text-left shadow-lg hover:-translate-y-1 transition-transform"
         >
           <span class="text-[11px] font-bold text-slate-400 uppercase">Awal Perjalanan</span>
           <div>
-            <div class="text-xl font-bold text-[#1f4e78]">Timeline Awal</div>
+            <div class="text-lg xl:text-xl font-bold text-[#1f4e78]">Timeline Awal</div>
             <p class="text-xs text-slate-500 mt-1">Langkah pertama memulai magang</p>
           </div>
-          <div class="flex items-center gap-1.5">
+          <div class="flex items-center gap-1.5 mt-3">
             <span class="w-2.5 h-2.5 rounded-full bg-[#1f4e78]"></span>
             <span class="flex-1 h-0.5 bg-[#dce8d2]"></span>
             <span class="w-2.5 h-2.5 rounded-full bg-[#4f772d]"></span>
@@ -107,18 +106,17 @@ const teamMembers = [
         <!-- Card 2: Catatan Harian (Putih — Jumlah logbook) -->
         <a
           href="/logbook"
-          class="hidden md:flex flex-col justify-between w-48 h-44 shrink-0 rounded-2xl bg-white text-[#18221c] p-4 text-left shadow-lg hover:-translate-y-1 transition-transform"
-          style="transform: rotateY(14deg) scale(0.95);"
+          class="hero-tilt-l1 flex flex-col justify-between w-full min-h-[156px] xl:w-48 xl:h-44 shrink-0 rounded-2xl bg-white text-[#18221c] p-4 text-left shadow-lg hover:-translate-y-1 transition-transform"
         >
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-bold text-slate-500">Catatan Harian</span>
             <span class="px-2 py-0.5 rounded-full bg-[#dce8d2] text-[#264218] text-[10px] font-bold">Aktif</span>
           </div>
           <div>
-            <div class="text-2xl font-bold text-[#18221c]">{allLogs.length} Logbook</div>
+            <div class="text-xl xl:text-2xl font-bold text-[#18221c]">{allLogs.length} Logbook</div>
             <p class="text-xs text-slate-500 mt-1">Jumlah catatan tersimpan</p>
           </div>
-          <div class="w-full h-2 bg-[#e8efe8] rounded-full overflow-hidden">
+          <div class="w-full h-2 bg-[#e8efe8] rounded-full overflow-hidden mt-3">
             <div class="w-4/5 h-full bg-[#4f772d] rounded-full"></div>
           </div>
         </a>
@@ -126,64 +124,62 @@ const teamMembers = [
         <!-- Card 3: Momen Penting (Putih — Highlight terbaru) -->
         <a
           href={importantLogs[0] ? `/logbook/${importantLogs[0].id}` : '/logbook'}
-          class="flex flex-col justify-between w-52 h-48 shrink-0 rounded-2xl bg-white text-[#18221c] p-5 text-left shadow-xl hover:-translate-y-1 transition-transform"
+          class="flex flex-col justify-between w-full min-h-[156px] xl:w-52 xl:h-48 shrink-0 rounded-2xl bg-white text-[#18221c] p-4 xl:p-5 text-left shadow-xl hover:-translate-y-1 transition-transform"
         >
           <span class="text-xs font-bold text-slate-500">Momen Penting</span>
           <div>
-            <div class="text-lg font-bold leading-snug line-clamp-2">
+            <div class="text-base xl:text-lg font-bold leading-snug line-clamp-2">
               {importantLogs[0]?.data.title ?? 'Highlight Terbaru'}
             </div>
           </div>
-          <div class="flex items-center justify-between text-xs font-semibold text-[#1f4e78]">
-            <span>{importantLogs[0]?.data.moment ?? 'Highlight Terbaru'}</span>
-            <ArrowUpRight class="w-4 h-4" />
+          <div class="flex items-center justify-between text-xs font-semibold text-[#1f4e78] mt-3">
+            <span class="truncate">{importantLogs[0]?.data.moment ?? 'Highlight Terbaru'}</span>
+            <ArrowUpRight class="w-4 h-4 shrink-0" />
           </div>
         </a>
 
         <!-- Card 4: Di Balik Proyek (Hijau gelap — Deskripsi singkat blog) -->
         <a
           href="/tentang"
-          class="flex flex-col justify-between w-52 h-48 shrink-0 rounded-2xl bg-[#182c1f] text-white p-5 text-left shadow-xl hover:-translate-y-1 transition-transform"
+          class="flex flex-col justify-between w-full min-h-[156px] xl:w-52 xl:h-48 shrink-0 rounded-2xl bg-[#182c1f] text-white p-4 xl:p-5 text-left shadow-xl hover:-translate-y-1 transition-transform"
         >
           <span class="text-[11px] font-bold text-[#b7d99b] uppercase tracking-wider">Di Balik Proyek</span>
-          <p class="text-sm font-semibold leading-snug">
+          <p class="text-xs xl:text-sm font-semibold leading-snug my-2">
             Blog catatan <span class="text-[#b7d99b]">pengalaman magang</span>, proses kerja, dan cerita bersama tim.
           </p>
           <div class="flex items-center justify-between text-[11px] text-white/70 uppercase tracking-wider">
             <span>Tentang Blog</span>
-            <ArrowUpRight class="w-3.5 h-3.5" />
+            <ArrowUpRight class="w-3.5 h-3.5 shrink-0" />
           </div>
         </a>
 
         <!-- Card 5: Galeri Kegiatan (Biru — Akses foto) -->
         <a
           href="/dokumentasi"
-          class="hidden sm:flex flex-col justify-between w-48 h-44 shrink-0 rounded-2xl bg-[#1f4e78] border border-white/20 text-white p-5 text-left shadow-lg hover:bg-[#173c5e] transition-colors"
-          style="transform: rotateY(-14deg) scale(0.95);"
+          class="hero-tilt-r1 flex flex-col justify-between w-full min-h-[156px] xl:w-48 xl:h-44 shrink-0 rounded-2xl bg-[#1f4e78] border border-white/20 text-white p-4 xl:p-5 text-left shadow-lg hover:bg-[#173c5e] transition-colors"
         >
           <span class="text-[11px] font-bold text-white/70 uppercase tracking-wider">Galeri Kegiatan</span>
           <div>
-            <div class="text-2xl font-bold">{allPhotos.length} Foto</div>
+            <div class="text-xl xl:text-2xl font-bold">{allPhotos.length} Foto</div>
             <p class="text-xs text-white/80 mt-1">Akses dokumentasi kegiatan</p>
           </div>
-          <div class="flex items-center justify-between text-xs font-semibold text-white">
+          <div class="flex items-center justify-between text-xs font-semibold text-white mt-3">
             <span>Buka Galeri</span>
-            <ArrowUpRight class="w-4 h-4" />
+            <ArrowUpRight class="w-4 h-4 shrink-0" />
           </div>
         </a>
 
         <!-- Card 6: Tim Magang (Putih — Jumlah anggota) -->
         <a
           href="/tentang"
-          class="hidden xl:flex flex-col justify-between w-44 h-44 shrink-0 rounded-2xl bg-white text-[#18221c] p-4 text-left shadow-lg hover:-translate-y-1 transition-transform"
-          style="transform: rotateY(-24deg) scale(0.9);"
+          class="hero-tilt-r2 flex flex-col justify-between w-full min-h-[156px] xl:w-44 xl:h-44 shrink-0 rounded-2xl bg-white text-[#18221c] p-4 text-left shadow-lg hover:-translate-y-1 transition-transform"
         >
           <span class="text-[11px] font-bold text-slate-400 uppercase">Tim Magang</span>
           <div>
-            <div class="text-3xl font-bold text-[#18221c]">{teamMembers.length}</div>
+            <div class="text-2xl xl:text-3xl font-bold text-[#18221c]">{teamMembers.length}</div>
             <p class="text-xs text-slate-500 mt-1">Jumlah anggota tim</p>
           </div>
-          <span class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-[#4f772d] text-white text-[10px] font-bold">
+          <span class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-[#4f772d] text-white text-[10px] font-bold mt-3">
             Solid
           </span>
         </a>

@@ -14,76 +14,90 @@
   h4,
   h5,
   h6 {
-
-    font-family: 'Onest',
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    sans-serif;
+    font-family: 'Onest', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   }
 
-
-    body {
-      @apply bg-white text-[#18221c] antialiased selection:bg-[#dce8d2] selection:text-[#18221c];
-    }
+  body {
+    @apply bg-white text-[#18221c] antialiased selection:bg-[#dce8d2] selection:text-[#18221c];
   }
+}
 
+/* Liquid Glass Navbar — harmonized with hero lake-blue & meadow-green */
+.liquid-glass-nav {
+  background: rgba(24, 46, 68, 0.28);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 32px rgba(15, 32, 48, 0.16);
+  transition: background-color 280ms ease, border-color 280ms ease, box-shadow 280ms ease, color 280ms ease;
+}
 
-  /* Liquid Glass Navbar — harmonized with hero lake-blue & meadow-green */
-  .liquid-glass-nav {
-    background: rgba(24, 46, 68, 0.28);
-    backdrop-filter: blur(22px) saturate(185%);
-    -webkit-backdrop-filter: blur(22px) saturate(185%);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 32px rgba(15, 32, 48, 0.16);
-    transition: background-color 280ms ease, border-color 280ms ease, box-shadow 280ms ease, color 280ms ease;
+.liquid-glass-nav.glass-on-light {
+  background: rgba(247, 249, 247, 0.72);
+  border-bottom: 1px solid rgba(31, 78, 120, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 8px 30px rgba(24, 34, 28, 0.07);
+}
+
+.liquid-glass-pill {
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.48), 0 4px 16px rgba(15, 32, 48, 0.08);
+  transition: background-color 280ms ease, border-color 280ms ease;
+}
+
+.liquid-glass-nav.glass-on-light .liquid-glass-pill {
+  background: rgba(31, 78, 120, 0.07);
+  border: 1px solid rgba(31, 78, 120, 0.12);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85), 0 2px 10px rgba(24, 34, 28, 0.04);
+}
+
+/* Solid frosted mobile dropdown so text never clashes with Hero behind it */
+.mobile-menu-panel {
+  background: rgba(18, 36, 54, 0.95);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+}
+
+.liquid-glass-nav.glass-on-light .mobile-menu-panel {
+  background: rgba(255, 255, 255, 0.96);
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
   }
-
-  .liquid-glass-nav.glass-on-light {
-    background: rgba(247, 249, 247, 0.72);
-    border-bottom: 1px solid rgba(31, 78, 120, 0.12);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 8px 30px rgba(24, 34, 28, 0.07);
+  100% {
+    transform: translateX(-50%);
   }
+}
 
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
 
-  .liquid-glass-pill {
-    background: rgba(255, 255, 255, 0.16);
-    backdrop-filter: blur(18px) saturate(180%);
-    -webkit-backdrop-filter: blur(18px) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.32);
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.48), 0 4px 16px rgba(15, 32, 48, 0.08);
-    transition: background-color 280ms ease, border-color 280ms ease;
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.perspective-stage {
+  perspective: 1200px;
+}
+
+@media (min-width: 1280px) {
+  .hero-tilt-l2 {
+    transform: rotateY(24deg) scale(0.9);
   }
-
-  .liquid-glass-nav.glass-on-light .liquid-glass-pill {
-    background: rgba(31, 78, 120, 0.07);
-    border: 1px solid rgba(31, 78, 120, 0.12);
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85), 0 2px 10px rgba(24, 34, 28, 0.04);
+  .hero-tilt-l1 {
+    transform: rotateY(14deg) scale(0.95);
   }
-
-
-    @keyframes marquee {
-      0% {
-        transform: translateX(0);
-      }
-
-        100% {
-          transform: translateX(-50%);
-        }
-      }
-
-
-        .animate-marquee {
-          display: flex;
-          width: max-content;
-          animation: marquee 28s linear infinite;
-        }
-
-          .animate-marquee:hover {
-            animation-play-state: paused;
-          }
-
-          .perspective-stage {
-            perspective: 1200px;
-          }
+  .hero-tilt-r1 {
+    transform: rotateY(-14deg) scale(0.95);
+  }
+  .hero-tilt-r2 {
+    transform: rotateY(-24deg) scale(0.9);
+  }
+}
