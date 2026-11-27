@@ -1,0 +1,80 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ArrowLeft } from '@lucide/astro';
+
+export async function getStaticPaths() {
+  const logs = await getCollection('logbook', ({ data }) => !data.draft);
+  return logs.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, description, date, moment, category, tags, coverImage, coverAlt } = entry.data;
+
+const formattedDate = new Intl.DateTimeFormat('id-ID', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+}).format(date);
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="w-full px-6 sm:px-10 lg:px-14 py-12">
+    <a
+      href="/logbook"
+      class="inline-flex items-center gap-1.5 text-base font-semibold text-stone-600 hover:text-stone-900 mb-6 transition-colors"
+    >
+      <ArrowLeft class="w-4 h-4" />
+      Kembali ke Logbook
+    </a>
+
+    <header class="mb-8 pb-8 border-b border-[#dce4dc]">
+      <div class="flex flex-wrap items-center gap-2.5 text-xs font-semibold tracking-wide mb-4">
+        <span class="px-3 py-1 bg-[#1f4e78] text-white">{moment}</span>
+        <span class="px-3 py-1 bg-[#dce8d2] text-[#264218]">
+          {category}
+        </span>
+        <span class="text-slate-600 font-medium">
+          {formattedDate}
+        </span>
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl font-bold text-stone-900 tracking-tight leading-tight mb-4">
+        {title}
+      </h1>
+      <p class="text-xl text-stone-600 leading-relaxed">{description}</p>
+
+      {tags.length > 0 && (
+        <div class="flex flex-wrap gap-2 mt-5">
+          {tags.map((tag) => (
+            <span class="text-xs font-semibold text-stone-700 bg-stone-200/70 px-2.5 py-1">
+              #{tag}
+            </span>
+          ))}
+        </div>
+      )}
+    </header>
+
+    {coverImage && (
+      <figure class="mb-8 border border-stone-200 bg-stone-100">
+        <img src={coverImage} alt={coverAlt ?? title} class="w-full max-h-[540px] object-cover" />
+        {coverAlt && (
+          <figcaption class="text-sm text-stone-600 px-5 py-3 bg-white border-t border-stone-200">
+            {coverAlt}
+          </figcaption>
+        )}
+      </figure>
+    )}
+
+    <div class="bg-white border border-stone-200 p-6 sm:p-10 lg:p-12">
+      <div class="prose prose-stone prose-lg max-w-none prose-headings:font-bold">
+        <Content />
+      </div>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,346 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LogCard from '../components/LogCard.astro';
+import { ArrowUpRight } from '@lucide/astro';
+
+const allLogs = (await getCollection('logbook', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const allPhotos = (await getCollection('gallery')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const featuredLogs = allLogs.filter((l) => l.data.featured);
+const importantLogs = featuredLogs.length > 0 ? featuredLogs : allLogs.slice(0, 3);
+const importantImages = new Set(importantLogs.map((l) => l.data.coverImage).filter(Boolean));
+const importantTitles = new Set(importantLogs.map((l) => l.data.title.toLowerCase()));
+
+const latestPhotos = allPhotos
+  .filter(
+    (photo) =>
+      !importantImages.has(photo.data.image) &&
+      !importantTitles.has(photo.data.title.toLowerCase())
+  )
+  .slice(0, 4);
+
+const teamMembers = [
+  'Thuril',
+  'Ben',
+  'Timothy',
+  'Jek',
+  'Dwi',
+  'Jeni',
+  'Catur',
+  'Dini',
+  'Kak Dede',
+  'Kak Wira',
+  'Kak Bayu',
+  'Kak Awy',
+  'Kak Yastika',
+  'Kak Yogi',
+];
+---
+
+<BaseLayout title="Beranda" fullBleedHero={true}>
+  <!-- Full-Width Hero Section with Background Photo -->
+  <section
+    id="hero-section"
+    class="relative w-full text-white pt-32 sm:pt-36 pb-16 sm:pb-20 overflow-hidden bg-cover bg-center bg-no-repeat"
+    style="background-image: url('/images/hero-bg.jpg');"
+  >
+    <!-- Solid subtle scrim overlay for text readability (no gradient) -->
+    <div class="absolute inset-0 bg-[#142638]/40 pointer-events-none" aria-hidden="true"></div>
+
+    <div class="relative z-10 w-full px-6 sm:px-10 lg:px-14 text-center">
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] max-w-4xl mx-auto">
+        Membangun catatan magang
+        <span class="block text-white/85 font-medium mt-1">dan dokumentasi nyata</span>
+      </h1>
+
+      <p class="mt-5 text-sm sm:text-base text-white/90 max-w-xl mx-auto leading-relaxed">
+        Rekam jejak momen-momen berkesan, progres pengembangan proyek, serta galeri dokumentasi selama menjalani program magang.
+      </p>
+
+      <!-- Dual Pill CTAs -->
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="/dokumentasi"
+          class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-[#1f4e78] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#173c5e] transition-colors"
+        >
+          Lihat Galeri
+        </a>
+        <a
+          href="/logbook"
+          class="inline-flex items-center gap-3 pl-6 pr-2 py-2 rounded-full bg-[#4f772d] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#3f6123] transition-colors"
+        >
+          <span>Mulai Baca</span>
+          <span class="w-8 h-8 rounded-full bg-white text-[#18221c] flex items-center justify-center">
+            <ArrowUpRight class="w-4 h-4" />
+          </span>
+        </a>
+      </div>
+
+      <!-- 3D Curved Card Showcase -->
+      <div class="perspective-stage mt-12 sm:mt-16 flex items-center justify-center gap-3 sm:gap-5 px-2 overflow-x-auto pb-4">
+        <!-- Card 1: Awal Perjalanan (Putih — Timeline awal) -->
+        <a
+          href="/logbook"
+          class="hidden xl:flex flex-col justify-between w-44 h-44 shrink-0 rounded-2xl bg-white text-[#18221c] p-4 text-left shadow-lg hover:-translate-y-1 transition-transform"
+          style="transform: rotateY(24deg) scale(0.9);"
+        >
+          <span class="text-[11px] font-bold text-slate-400 uppercase">Awal Perjalanan</span>
+          <div>
+            <div class="text-xl font-bold text-[#1f4e78]">Timeline Awal</div>
+            <p class="text-xs text-slate-500 mt-1">Langkah pertama memulai magang</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#1f4e78]"></span>
+            <span class="flex-1 h-0.5 bg-[#dce8d2]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#4f772d]"></span>
+            <span class="flex-1 h-0.5 bg-[#dce8d2]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-[#90b77d]"></span>
+          </div>
+        </a>
+
+        <!-- Card 2: Catatan Harian (Putih — Jumlah logbook) -->
+        <a
+          href="/logbook"
+          class="hidden md:flex flex-col justify-between w-48 h-44 shrink-0 rounded-2xl bg-white text-[#18221c] p-4 text-left shadow-lg hover:-translate-y-1 transition-transform"
+          style="transform: rotateY(14deg) scale(0.95);"
+        >
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500">Catatan Harian</span>
+            <span class="px-2 py-0.5 rounded-full bg-[#dce8d2] text-[#264218] text-[10px] font-bold">Aktif</span>
+          </div>
+          <div>
+            <div class="text-2xl font-bold text-[#18221c]">{allLogs.length} Logbook</div>
+            <p class="text-xs text-slate-500 mt-1">Jumlah catatan tersimpan</p>
+          </div>
+          <div class="w-full h-2 bg-[#e8efe8] rounded-full overflow-hidden">
+            <div class="w-4/5 h-full bg-[#4f772d] rounded-full"></div>
+          </div>
+        </a>
+
+        <!-- Card 3: Momen Penting (Putih — Highlight terbaru) -->
+        <a
+          href={importantLogs[0] ? `/logbook/${importantLogs[0].id}` : '/logbook'}
+          class="flex flex-col justify-between w-52 h-48 shrink-0 rounded-2xl bg-white text-[#18221c] p-5 text-left shadow-xl hover:-translate-y-1 transition-transform"
+        >
+          <span class="text-xs font-bold text-slate-500">Momen Penting</span>
+          <div>
+            <div class="text-lg font-bold leading-snug line-clamp-2">
+              {importantLogs[0]?.data.title ?? 'Highlight Terbaru'}
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-xs font-semibold text-[#1f4e78]">
+            <span>{importantLogs[0]?.data.moment ?? 'Highlight Terbaru'}</span>
+            <ArrowUpRight class="w-4 h-4" />
+          </div>
+        </a>
+
+        <!-- Card 4: Di Balik Proyek (Hijau gelap — Deskripsi singkat blog) -->
+        <a
+          href="/tentang"
+          class="flex flex-col justify-between w-52 h-48 shrink-0 rounded-2xl bg-[#182c1f] text-white p-5 text-left shadow-xl hover:-translate-y-1 transition-transform"
+        >
+          <span class="text-[11px] font-bold text-[#b7d99b] uppercase tracking-wider">Di Balik Proyek</span>
+          <p class="text-sm font-semibold leading-snug">
+            Blog catatan <span class="text-[#b7d99b]">pengalaman magang</span>, proses kerja, dan cerita bersama tim.
+          </p>
+          <div class="flex items-center justify-between text-[11px] text-white/70 uppercase tracking-wider">
+            <span>Tentang Blog</span>
+            <ArrowUpRight class="w-3.5 h-3.5" />
+          </div>
+        </a>
+
+        <!-- Card 5: Galeri Kegiatan (Biru — Akses foto) -->
+        <a
+          href="/dokumentasi"
+          class="hidden sm:flex flex-col justify-between w-48 h-44 shrink-0 rounded-2xl bg-[#1f4e78] border border-white/20 text-white p-5 text-left shadow-lg hover:bg-[#173c5e] transition-colors"
+          style="transform: rotateY(-14deg) scale(0.95);"
+        >
+          <span class="text-[11px] font-bold text-white/70 uppercase tracking-wider">Galeri Kegiatan</span>
+          <div>
+            <div class="text-2xl font-bold">{allPhotos.length} Foto</div>
+            <p class="text-xs text-white/80 mt-1">Akses dokumentasi kegiatan</p>
+          </div>
+          <div class="flex items-center justify-between text-xs font-semibold text-white">
+            <span>Buka Galeri</span>
+            <ArrowUpRight class="w-4 h-4" />
+          </div>
+        </a>
+
+        <!-- Card 6: Tim Magang (Putih — Jumlah anggota) -->
+        <a
+          href="/tentang"
+          class="hidden xl:flex flex-col justify-between w-44 h-44 shrink-0 rounded-2xl bg-white text-[#18221c] p-4 text-left shadow-lg hover:-translate-y-1 transition-transform"
+          style="transform: rotateY(-24deg) scale(0.9);"
+        >
+          <span class="text-[11px] font-bold text-slate-400 uppercase">Tim Magang</span>
+          <div>
+            <div class="text-3xl font-bold text-[#18221c]">{teamMembers.length}</div>
+            <p class="text-xs text-slate-500 mt-1">Jumlah anggota tim</p>
+          </div>
+          <span class="inline-block w-fit px-2.5 py-0.5 rounded-full bg-[#4f772d] text-white text-[10px] font-bold">
+            Solid
+          </span>
+        </a>
+      </div>
+
+      <!-- Summary Footer inside Hero -->
+      <div class="mt-6 flex flex-col items-center">
+        <p class="text-xs text-white/85 font-medium tracking-wide">
+          Terdokumentasi per momen &middot; {allLogs.length} Catatan &amp; {allPhotos.length} Foto Kegiatan
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Members Marquee Strip -->
+  <section class="w-full border-b border-[#dce4dc] bg-white py-5 overflow-hidden">
+    <div class="animate-marquee flex items-center gap-10 px-6">
+      {[...teamMembers, ...teamMembers].map((name) => (
+        <div class="inline-flex items-center gap-10 text-slate-600 font-semibold text-sm shrink-0">
+          <span>{name}</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#4f772d]/45" aria-hidden="true"></span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Centered Editorial Intro + Bento Stats Grid -->
+  <section class="w-full px-6 sm:px-10 lg:px-14 py-16 sm:py-20">
+    <div class="text-center max-w-3xl mx-auto mb-14">
+      <div class="text-xs font-bold uppercase tracking-widest text-[#4f772d] mb-4">
+        Tentang Magang
+      </div>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#18221c] leading-[1.2]">
+        Ruang dokumentasi magang untuk membangun karya nyata
+        <span class="text-slate-400">dan pengalaman berharga</span>
+      </h2>
+    </div>
+
+    <!-- 3-Column Bento Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Column 1: Deep Lake Blue Card with Floating White Card -->
+      <div class="rounded-3xl bg-[#1f4e78] p-5 flex flex-col justify-between min-h-[300px] text-white">
+        <span class="font-bold text-xs uppercase tracking-widest text-white/80">Catatan Momen</span>
+
+        <div class="mt-8 rounded-2xl bg-white text-[#18221c] p-6">
+          <div class="text-4xl sm:text-5xl font-bold tracking-tight text-[#1f4e78]">{allLogs.length}+</div>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Catatan per momen berisi ringkasan kegiatan, pembelajaran teknis, dan cerita penting selama magang.
+          </p>
+        </div>
+      </div>
+
+      <!-- Column 2: Soft Sage Neutral Card -->
+      <div class="rounded-3xl bg-[#f4f6f4] border border-[#dce4dc] p-6 sm:p-7 flex flex-col justify-between min-h-[300px]">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Cerita &amp; Pengalaman</span>
+          <div class="text-4xl sm:text-5xl font-bold text-[#18221c] tracking-tight mt-2">100%</div>
+        </div>
+
+        <p class="text-sm text-slate-600 leading-relaxed mt-8">
+          &ldquo;Setiap momen berkesan, kendala yang berhasil diselesaikan, dan kerja sama tim dicatat bebas sesuai yang paling diingat.&rdquo;
+        </p>
+      </div>
+
+      <!-- Column 3: Stacked Meadow Sage Card + Deep Pine Card -->
+      <div class="flex flex-col gap-5">
+        <div class="flex-1 rounded-3xl bg-[#dce8d2] text-[#18221c] p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-semibold text-[#2d4a22]">Dokumentasi Kegiatan</span>
+            <div class="text-4xl sm:text-5xl font-bold tracking-tight mt-2 text-[#182c1f]">{allPhotos.length}+</div>
+          </div>
+          <p class="text-sm text-[#2d4a22] mt-6 leading-relaxed">
+            Kumpulan foto kegiatan, suasana kerja, dan tangkapan layar proyek yang tersimpan rapi di galeri.
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-[#182c1f] text-white px-7 py-6 flex items-center justify-between">
+          <span class="text-sm font-medium text-[#dce8d2]">Anggota Tim</span>
+          <span class="text-3xl sm:text-4xl font-bold">{teamMembers.length}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Momen Penting Section -->
+  <section class="w-full px-6 sm:px-10 lg:px-14 py-12 border-t border-[#dce4dc]">
+    <div class="flex items-end justify-between gap-4 mb-8">
+      <div>
+        <h2 class="text-3xl sm:text-4xl font-bold text-[#18221c]">Momen Penting</h2>
+        <p class="text-sm sm:text-base text-slate-500 mt-1">Catatan momen dan pengalaman penting selama magang.</p>
+      </div>
+      <a
+        href="/logbook"
+        class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#f4f6f4] border border-[#dce4dc] text-[#18221c] text-xs font-bold uppercase tracking-wider hover:bg-[#dce8d2] transition-colors shrink-0"
+      >
+        Lihat semua
+        <ArrowUpRight class="w-4 h-4" />
+      </a>
+    </div>
+
+    <div
+      class:list={[
+        'grid gap-6',
+        importantLogs.length === 1
+          ? 'grid-cols-1'
+          : importantLogs.length === 2 || importantLogs.length === 4
+            ? 'grid-cols-1 md:grid-cols-2'
+            : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3',
+      ]}
+    >
+      {importantLogs.map((entry) => <LogCard entry={entry} />)}
+    </div>
+  </section>
+
+  <!-- Documentation Preview Section -->
+  <section class="w-full px-6 sm:px-10 lg:px-14 py-12">
+    <div class="flex items-end justify-between gap-4 mb-8">
+      <div>
+        <h2 class="text-3xl sm:text-4xl font-bold text-[#18221c]">Dokumentasi Kegiatan</h2>
+        <p class="text-sm sm:text-base text-slate-500 mt-1">Potret momen, hasil kerja, dan suasana di tempat magang.</p>
+      </div>
+      <a
+        href="/dokumentasi"
+        class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#f4f6f4] border border-[#dce4dc] text-[#18221c] text-xs font-bold uppercase tracking-wider hover:bg-[#dce8d2] transition-colors shrink-0"
+      >
+        Buka galeri
+        <ArrowUpRight class="w-4 h-4" />
+      </a>
+    </div>
+
+    <div
+      class:list={[
+        'grid gap-6',
+        latestPhotos.length <= 3
+          ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
+          : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4',
+      ]}
+    >
+      {latestPhotos.map((photo) => (
+        <a
+          href="/dokumentasi"
+          class="group bg-[#f4f6f4] rounded-none border border-[#dce4dc] hover:border-[#1f4e78] transition-colors overflow-hidden flex flex-col"
+        >
+          <div class="aspect-4/3 overflow-hidden bg-[#e4ece4]">
+            <img
+              src={photo.data.image}
+              alt={photo.data.title}
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+          </div>
+          <div class="p-4 bg-[#182c1f] text-white">
+            <span class="text-[11px] font-bold text-[#b7d99b] uppercase tracking-wider block">{photo.data.moment}</span>
+            <p class="text-base font-bold line-clamp-1 mt-0.5">{photo.data.title}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
