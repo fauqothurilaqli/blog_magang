@@ -1,18 +1,27 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-import { ArrowUpRight } from '@lucide/astro';
+import type { CollectionEntry } from "astro:content";
+import { ArrowUpRight } from "@lucide/astro";
 
 interface Props {
-  entry: CollectionEntry<'logbook'>;
+  entry: CollectionEntry<"logbook">;
 }
 
 const { entry } = Astro.props;
-const { title, description, date, moment, category, tags, coverImage, coverAlt } = entry.data;
+const {
+  title,
+  description,
+  date,
+  moment,
+  category,
+  tags,
+  coverImage,
+  coverAlt,
+} = entry.data;
 
-const formattedDate = new Intl.DateTimeFormat('id-ID', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
+const formattedDate = new Intl.DateTimeFormat("id-ID", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
 }).format(date);
 ---
 
@@ -22,7 +31,10 @@ const formattedDate = new Intl.DateTimeFormat('id-ID', {
   data-category={category}
 >
   {coverImage && (
-    <a href={`/logbook/${entry.id}`} class="block aspect-16/9 overflow-hidden bg-[#e4ece4] border-b border-[#dce4dc]">
+    <a
+      href={`/logbook/${entry.id}`}
+      class="block aspect-16/9 overflow-hidden bg-[#e4ece4] border-b border-[#dce4dc]"
+    >
       <img
         src={coverImage}
         alt={coverAlt ?? title}
@@ -34,15 +46,9 @@ const formattedDate = new Intl.DateTimeFormat('id-ID', {
 
   <div class="p-6 flex-1 flex flex-col">
     <div class="flex flex-wrap items-center gap-2 mb-3 text-xs font-bold">
-      <span class="px-2.5 py-1 bg-[#1f4e78] text-white">
-        {moment}
-      </span>
-      <span class="px-2.5 py-1 bg-[#dce8d2] text-[#264218]">
-        {category}
-      </span>
-      <span class="text-slate-500 ml-auto font-medium">
-        {formattedDate}
-      </span>
+      <span class="px-2.5 py-1 bg-[#1f4e78] text-white">{moment}</span>
+      <span class="px-2.5 py-1 bg-[#dce8d2] text-[#264218]">{category}</span>
+      <span class="text-slate-500 ml-auto font-medium">{formattedDate}</span>
     </div>
 
     <h3 class="text-xl font-bold text-[#18221c] group-hover:text-[#1f4e78] transition-colors mb-2 leading-snug">
