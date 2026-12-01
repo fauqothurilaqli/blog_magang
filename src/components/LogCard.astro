@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { ArrowUpRight } from "@lucide/astro";
+import { logbookEn } from "../i18n/translations";
 
 interface Props {
   entry: CollectionEntry<"logbook">;
@@ -13,12 +13,19 @@ const {
   date,
   moment,
   category,
-  tags,
   coverImage,
   coverAlt,
 } = entry.data;
 
-const formattedDate = new Intl.DateTimeFormat("id-ID", {
+const en = logbookEn[entry.id];
+
+const formattedDateId = new Intl.DateTimeFormat("id-ID", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+}).format(date);
+
+const formattedDateEn = new Intl.DateTimeFormat("en-US", {
   day: "numeric",
   month: "long",
   year: "numeric",
@@ -45,35 +52,55 @@ const formattedDate = new Intl.DateTimeFormat("id-ID", {
   )}
 
   <div class="p-6 flex-1 flex flex-col">
-    <div class="flex flex-wrap items-center gap-2 mb-3 text-xs font-bold">
-      <span class="px-2.5 py-1 bg-[#1f4e78] text-white">{moment}</span>
-      <span class="px-2.5 py-1 bg-[#dce8d2] text-[#264218]">{category}</span>
-      <span class="text-slate-500 ml-auto font-medium">{formattedDate}</span>
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs">
+      <span
+        class="font-bold text-[#1f4e78]"
+        data-id-text={moment}
+        data-en-text={en?.moment ?? moment}
+      >
+        {moment}
+      </span>
+      <span
+        class="text-slate-500 font-medium"
+        data-id-text={formattedDateId}
+        data-en-text={formattedDateEn}
+      >
+        {formattedDateId}
+      </span>
     </div>
 
     <h3 class="text-xl font-bold text-[#18221c] group-hover:text-[#1f4e78] transition-colors mb-2 leading-snug">
-      <a href={`/logbook/${entry.id}`}>{title}</a>
+      <a
+        href={`/logbook/${entry.id}`}
+        data-id-text={title}
+        data-en-text={en?.title ?? title}
+      >
+        {title}
+      </a>
     </h3>
 
-    <p class="text-sm text-slate-600 line-clamp-3 mb-5 flex-1 leading-relaxed">
+    <p
+      class="text-sm text-slate-600 line-clamp-3 mb-5 flex-1 leading-relaxed"
+      data-id-text={description}
+      data-en-text={en?.description ?? description}
+    >
       {description}
     </p>
 
-    <div class="pt-4 border-t border-[#dce4dc] flex items-center justify-between gap-2">
-      <div class="flex flex-wrap gap-1.5">
-        {tags.slice(0, 3).map((tag) => (
-          <span class="text-xs text-slate-600 bg-white px-2.5 py-1 border border-[#dce4dc]">
-            #{tag}
-          </span>
-        ))}
-      </div>
-
+    <div class="pt-4 border-t border-[#dce4dc] flex items-center justify-between gap-2 text-xs">
+      <span
+        class="text-slate-500 font-medium"
+        data-id-text={category}
+        data-en-text={en?.category ?? category}
+      >
+        {category}
+      </span>
       <a
         href={`/logbook/${entry.id}`}
-        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#4f772d] text-white text-xs font-bold hover:bg-[#1f4e78] transition-colors shrink-0"
+        data-i18n="card.read"
+        class="font-bold text-[#18221c] group-hover:text-[#4f772d] underline underline-offset-4 transition-colors"
       >
-        Baca
-        <ArrowUpRight class="w-3.5 h-3.5" />
+        Baca catatan
       </a>
     </div>
   </div>

@@ -1,0 +1,303 @@
+export type Lang = 'id' | 'en';
+
+export const uiTranslations: Record<Lang, Record<string, string>> = {
+  id: {
+    'nav.brandSub': 'Catatan Magang',
+    'nav.home': 'Beranda',
+    'nav.logbook': 'Logbook',
+    'nav.docs': 'Dokumentasi',
+    'nav.about': 'Tentang',
+    'footer.copy': 'Muhammad Fauqo Thuril Aqli · Magang di Kumtura Digital Solution.',
+
+    'home.heroTitle1': 'Catatan Magang di',
+    'home.heroTitle2': 'Kumtura Digital Solution',
+    'home.heroDesc':
+      'Jurnal kerja Muhammad Fauqo Thuril Aqli selama Agustus – Desember 2026: mengerjakan page builder, template undangan digital, diskusi tim, dan dokumentasi kegiatan lapangan.',
+    'home.card1Label': 'Awal Perjalanan',
+    'home.card1Title': '15 Agustus',
+    'home.card1Sub': 'Interview awal bersama tim Kumtura',
+    'home.card1Foot': 'Agustus – Des 2026',
+    'home.card2Label': 'Catatan Harian',
+    'home.card2Unit': 'Logbook',
+    'home.card2Sub': 'Tersusun per momen dan bulan',
+    'home.card2Foot': 'Lihat daftar',
+    'home.card3Label': 'Momen Penting',
+    'home.card4Label': 'Di Balik Proyek',
+    'home.card4Desc1': 'Fokus pada pengembangan ',
+    'home.card4DescHighlight': 'page builder',
+    'home.card4Desc2': ' dan template undangan digital.',
+    'home.card4Foot': 'Profil & peran',
+    'home.card5Label': 'Galeri Kegiatan',
+    'home.card5Unit': 'Foto',
+    'home.card5Sub': 'Suasana kantor dan tim',
+    'home.card5Foot': 'Buka galeri',
+    'home.card6Label': 'Tim Magang',
+    'home.card6Unit': 'Orang',
+    'home.card6Sub': 'Mentor & rekan satu tim',
+
+    'home.introTitle': 'Apa yang saya kerjakan selama magang di Kumtura Digital Solution',
+    'home.introBody':
+      'Blog ini saya tulis sebagai catatan pribadi selama menjalani magang dari Universitas Pendidikan Ganesha di Kumtura Digital Solution. Sebagian besar pekerjaan saya berfokus pada pengembangan page builder dan pembuatan template undangan digital, disertai sesi diskusi integrasi tim dan uji langsung produk di lapangan.',
+    'home.introLink': 'Baca profil lengkap dan peran magang',
+
+    'home.momentsTitle': 'Momen Penting',
+    'home.momentsSub': 'Catatan momen yang paling berkesan selama magang.',
+    'home.momentsLink': 'Lihat semua logbook',
+
+    'home.docsTitle': 'Dokumentasi Kegiatan',
+    'home.docsSub': 'Potret suasana kerja, diskusi, dan kebersamaan tim.',
+    'home.docsLink': 'Buka semua foto',
+
+    'card.read': 'Baca catatan',
+
+    'logbook.title': 'Catatan Momen Magang',
+    'logbook.sub': 'Kumpulan momen penting, pekerjaan, dan cerita yang saya ingat selama menjalani magang.',
+    'logbook.all': 'Semua',
+    'logbook.sortLabel': 'Urutkan:',
+    'logbook.sortDesc': 'Terbaru',
+    'logbook.sortAsc': 'Terlama',
+    'logbook.empty': 'Belum ada catatan momen untuk bulan ini.',
+    'logbook.back': 'Kembali ke Logbook',
+    'logbook.momentUnit': 'Momen',
+
+    'docs.title': 'Dokumentasi Kegiatan',
+    'docs.sub': 'Klik foto mana saja untuk memperbesar dan melihat detail dokumentasi kegiatan magang.',
+
+    'about.title': 'Tentang Magang',
+    'about.intro':
+      'Ringkasan profil saya selama menjalani program magang di Kumtura Digital Solution, fokus pekerjaan pada page builder dan template undangan digital, serta hal-hal yang ingin dicapai selama periode magang.',
+    'about.infoTitle': 'Informasi Peserta',
+    'about.infoName': 'Nama',
+    'about.infoCampus': 'Asal Kampus',
+    'about.infoCompany': 'Perusahaan',
+    'about.infoPeriod': 'Periode Magang',
+    'about.infoPeriodVal': 'Agustus 2026 – Desember 2026',
+
+    'about.meTitle': 'Tentang Saya',
+    'about.meP1':
+      'Saya Muhammad Fauqo Thuril Aqli, mahasiswa dari Universitas Pendidikan Ganesha yang berfokus pada pengembangan web dan desain antarmuka.',
+    'about.meP2':
+      'Melalui program magang di Kumtura Digital Solution, saya menerapkan ilmu perkuliahan langsung ke proyek produksi sekaligus mencatat momen-momen penting perjalanan kerja di blog ini.',
+
+    'about.focusTitle': 'Fokus Pekerjaan & Teknologi',
+    'about.focusBody':
+      'Pekerjaan harian saya berpusat pada pengembangan antarmuka web, penyusunan komponen halaman berbasis page builder, dan pembuatan template undangan digital yang rapi di berbagai ukuran layar.',
+
+    'about.roleTitle': 'Peran & Tanggung Jawab',
+    'about.roleSub':
+      'Dua tanggung jawab utama yang saya pegang selama magang, dilengkapi pengujian rutin bersama mentor dan tim developer.',
+    'about.role1Title': 'Pengembangan Page Builder',
+    'about.role1Body':
+      'Menyusun komponen, mengatur interaksi tata letak, dan menguji alur kerja page builder agar pengguna dapat menyusun serta mengubah isi halaman secara fleksibel tanpa harus menyentuh kode secara langsung.',
+    'about.role2Title': 'Pembuatan Template Undangan Digital',
+    'about.role2Body':
+      'Membangun berbagai variasi template undangan digital yang responsif di ponsel maupun desktop, menjaga konsistensi tipografi dan detail visual, serta memperbaiki tampilan berdasarkan evaluasi mentor dan tim.',
+
+    'about.goalsTitle': 'Tujuan Magang',
+    'about.goal1': 'Memahami alur kerja pengembangan produk digital secara langsung di lingkungan industri.',
+    'about.goal2':
+      'Meningkatkan kemampuan teknis dalam membangun antarmuka web, sistem page builder, dan template yang siap dipakai klien.',
+    'about.goal3':
+      'Melatih komunikasi, kolaborasi tim, dan pembagian tugas bersama mentor serta rekan magang.',
+    'about.goal4':
+      'Menyusun hasil kerja dan catatan pengalaman magang sebagai dokumentasi portofolio pribadi.',
+  },
+  en: {
+    'nav.brandSub': 'Internship Log',
+    'nav.home': 'Home',
+    'nav.logbook': 'Logbook',
+    'nav.docs': 'Gallery',
+    'nav.about': 'About',
+    'footer.copy': 'Muhammad Fauqo Thuril Aqli · Internship at Kumtura Digital Solution.',
+
+    'home.heroTitle1': 'Internship Journal at',
+    'home.heroTitle2': 'Kumtura Digital Solution',
+    'home.heroDesc':
+      'Work log of Muhammad Fauqo Thuril Aqli from August – December 2026: building a page builder, digital invitation templates, team integration sessions, and field documentation.',
+    'home.card1Label': 'How It Started',
+    'home.card1Title': 'August 15',
+    'home.card1Sub': 'Initial interview with the Kumtura team',
+    'home.card1Foot': 'Aug – Dec 2026',
+    'home.card2Label': 'Daily Log',
+    'home.card2Unit': 'Entries',
+    'home.card2Sub': 'Organized by moment and month',
+    'home.card2Foot': 'View all',
+    'home.card3Label': 'Key Moment',
+    'home.card4Label': 'Behind the Work',
+    'home.card4Desc1': 'Focused on building a ',
+    'home.card4DescHighlight': 'page builder',
+    'home.card4Desc2': ' and digital invitation templates.',
+    'home.card4Foot': 'Profile & role',
+    'home.card5Label': 'Activity Gallery',
+    'home.card5Unit': 'Photos',
+    'home.card5Sub': 'Office atmosphere and team',
+    'home.card5Foot': 'Open gallery',
+    'home.card6Label': 'Internship Team',
+    'home.card6Unit': 'People',
+    'home.card6Sub': 'Mentors & teammates',
+
+    'home.introTitle': 'What I worked on during my internship at Kumtura Digital Solution',
+    'home.introBody':
+      'I write this blog as a personal record of my internship from Universitas Pendidikan Ganesha at Kumtura Digital Solution. Most of my work focuses on developing a page builder and crafting digital invitation templates, alongside team integration discussions and hands-on product testing in the field.',
+    'home.introLink': 'Read full profile and internship role',
+
+    'home.momentsTitle': 'Key Moments',
+    'home.momentsSub': 'The most memorable milestones and sessions during the internship.',
+    'home.momentsLink': 'View all logbook entries',
+
+    'home.docsTitle': 'Activity Documentation',
+    'home.docsSub': 'Snapshots of office work, discussions, and time with the team.',
+    'home.docsLink': 'Open all photos',
+
+    'card.read': 'Read entry',
+
+    'logbook.title': 'Internship Moments',
+    'logbook.sub': 'A collection of key moments, project work, and stories from my internship.',
+    'logbook.all': 'All',
+    'logbook.sortLabel': 'Sort:',
+    'logbook.sortDesc': 'Newest',
+    'logbook.sortAsc': 'Oldest',
+    'logbook.empty': 'No entries recorded for this month yet.',
+    'logbook.back': 'Back to Logbook',
+    'logbook.momentUnit': 'Moments',
+
+    'docs.title': 'Activity Documentation',
+    'docs.sub': 'Click any photo to zoom in and view the full internship documentation.',
+
+    'about.title': 'About the Internship',
+    'about.intro':
+      'An overview of my profile as an intern at Kumtura Digital Solution, my main focus on page builder development and digital invitation templates, and the goals I aim to achieve.',
+    'about.infoTitle': 'Intern Information',
+    'about.infoName': 'Name',
+    'about.infoCampus': 'University',
+    'about.infoCompany': 'Company',
+    'about.infoPeriod': 'Internship Period',
+    'about.infoPeriodVal': 'August 2026 – December 2026',
+
+    'about.meTitle': 'About Me',
+    'about.meP1':
+      'I am Muhammad Fauqo Thuril Aqli, a student at Universitas Pendidikan Ganesha focusing on web development and user interface design.',
+    'about.meP2':
+      'Through my internship at Kumtura Digital Solution, I apply what I learned in university directly to production projects while documenting key milestones on this blog.',
+
+    'about.focusTitle': 'Work Focus & Technologies',
+    'about.focusBody':
+      'My daily work centers on web interface development, assembling page builder components, and crafting responsive digital invitation templates across mobile and desktop screens.',
+
+    'about.roleTitle': 'Role & Responsibilities',
+    'about.roleSub':
+      'Two core responsibilities I handle during the internship, supported by regular testing with mentors and fellow developers.',
+    'about.role1Title': 'Page Builder Development',
+    'about.role1Body':
+      'Building modular components, layout interactions, and testing the page builder workflow so users can arrange and edit page content flexibly without touching code.',
+    'about.role2Title': 'Digital Invitation Templates',
+    'about.role2Body':
+      'Designing and implementing responsive digital invitation templates for mobile and desktop, maintaining visual and typographic consistency, and refining details based on mentor feedback.',
+
+    'about.goalsTitle': 'Internship Goals',
+    'about.goal1': 'Understand real-world digital product development workflows in a professional studio environment.',
+    'about.goal2':
+      'Sharpen technical skills in web interfaces, page builder architecture, and production-ready client templates.',
+    'about.goal3':
+      'Strengthen communication, teamwork, and task coordination with mentors and fellow interns.',
+    'about.goal4':
+      'Produce tangible work and clear internship documentation as part of my personal portfolio.',
+  },
+};
+
+export const logbookEn: Record<
+  string,
+  { title: string; description: string; moment: string; category: string }
+> = {
+  'diskusi-backend-frontend': {
+    title: 'Backend & Frontend Integration Discussion',
+    description:
+      'Technical discussion between backend and frontend teams to align data structures, API endpoints, and application integration flow.',
+    moment: 'System Integration',
+    category: 'Development',
+  },
+  'kunjungan-dosen-pendamping': {
+    title: 'Second Supervising Lecturer Visit',
+    description:
+      'The second visit from our supervising lecturer to review internship progress and take a group photo with the entire team.',
+    moment: 'Second Visit',
+    category: 'Documentation',
+  },
+  'diskusi-owner-kumtura': {
+    title: 'Discussion Session with Kumtura Digital Solution Owner',
+    description:
+      'Direct discussion with the owner of Kumtura Digital Solution covering project direction, product feedback, and team evaluation.',
+    moment: 'Owner Discussion',
+    category: 'Meetings & Collaboration',
+  },
+  'marketing-lapangan-aplikasi': {
+    title: 'Field Marketing & Live App Onboarding',
+    description:
+      'Interns went directly into the field to run marketing activities, introduce the product, and guide users through using the app.',
+    moment: 'Field Marketing',
+    category: 'Field & Product',
+  },
+  'diskusi-bersama-mentor': {
+    title: 'Project Discussion Session with Mentor',
+    description:
+      'Hands-on discussion with our mentor reviewing workflow, current progress, and next development priorities.',
+    moment: 'Mentor Discussion',
+    category: 'Meetings & Collaboration',
+  },
+  'kunjungan-pertama-dosen': {
+    title: 'First Supervising Lecturer Visit',
+    description:
+      'First visit from our supervising lecturer for initial monitoring, alignment with field supervisors, and a team photo.',
+    moment: 'First Visit',
+    category: 'Documentation',
+  },
+  'interview-kumtura': {
+    title: 'Interview Session with Kumtura Digital Solution Team',
+    description:
+      'Online Google Meet interview with the Kumtura Digital Solution team as the first step before starting the internship.',
+    moment: 'Internship Interview',
+    category: 'Selection & Kickoff',
+  },
+};
+
+export const galleryEn: Record<
+  string,
+  { title: string; caption: string; moment: string; location: string }
+> = {
+  '01-kegiatan-tim': {
+    title: 'Co-working & Casual Discussion',
+    caption: 'Working on tasks and discussing progress together with fellow interns.',
+    moment: 'Co-working',
+    location: 'Cafe / Workspace',
+  },
+  '02-kebersamaan-tim': {
+    title: 'Team Gathering Outside Work Hours',
+    caption: 'Spending time together with fellow interns between work activities.',
+    moment: 'Team Bonding',
+    location: 'Event Venue',
+  },
+  '03-kerja-bareng': {
+    title: 'Coding & Brainstorming Session',
+    caption: 'Building project features and brainstorming together with teammates.',
+    moment: 'Brainstorming',
+    location: 'Cafe / Workspace',
+  },
+  '04-foto-bersama-sore': {
+    title: 'Late Afternoon Team Photo',
+    caption: 'Group photo with the internship team after wrapping up daily work.',
+    moment: 'Group Photo',
+    location: 'Office Area',
+  },
+  '05-suasana-kerja-kantor': {
+    title: 'Daily Work Atmosphere at the Office',
+    caption: 'Everyday studio atmosphere as the whole team focuses on building projects together.',
+    moment: 'Office Life',
+    location: 'Kumtura Digital Solution Office',
+  },
+  '06-foto-bareng-pulang-kantor': {
+    title: 'Group Photo Heading Home from Work',
+    caption: 'Quick group photo with teammates on the way home after office hours.',
+    moment: 'After Hours',
+    location: 'Office Area',
+  },
+};

@@ -7,7 +7,12 @@ const allLogs = (await getCollection('logbook', ({ data }) => !data.draft)).sort
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 );
 
-const monthFormatter = new Intl.DateTimeFormat('id-ID', {
+const monthFormatterId = new Intl.DateTimeFormat('id-ID', {
+  month: 'long',
+  year: 'numeric',
+});
+
+const monthFormatterEn = new Intl.DateTimeFormat('en-US', {
   month: 'long',
   year: 'numeric',
 });
@@ -15,8 +20,11 @@ const monthFormatter = new Intl.DateTimeFormat('id-ID', {
 const getMonthKey = (date: Date) =>
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
 
-// Daftar bulan otomatis berdasarkan tanggal (`date`) setiap catatan
-const monthMap = new Map<string, { key: string; label: string; count: number }>();
+const monthMap = new Map<
+  string,
+  { key: string; labelId: string; labelEn: string; count: number }
+>();
+
 for (const entry of allLogs) {
   const key = getMonthKey(entry.data.date);
   const existing = monthMap.get(key);
@@ -25,7 +33,8 @@ for (const entry of allLogs) {
   } else {
     monthMap.set(key, {
       key,
-      label: monthFormatter.format(entry.data.date),
+      labelId: monthFormatterId.format(entry.data.date),
+      labelEn: monthFormatterEn.format(entry.data.date),
       count: 1,
     });
   }
@@ -40,8 +49,10 @@ const months = Array.from(monthMap.values());
 >
   <section class="w-full px-6 sm:px-10 lg:px-14 py-12">
     <div class="mb-8 pb-6 border-b border-[#dce4dc]">
-      <h1 class="text-4xl sm:text-5xl font-bold text-[#18221c] tracking-tight">Catatan Momen Magang</h1>
-      <p class="text-lg text-slate-600 mt-2">
+      <h1 class="text-4xl sm:text-5xl font-bold text-[#18221c] tracking-tight" data-i18n="logbook.title">
+        Catatan Momen Magang
+      </h1>
+      <p class="text-lg text-slate-600 mt-2" data-i18n="logbook.sub">
         Kumpulan momen penting, pekerjaan, dan cerita yang saya ingat selama menjalani magang.
       </p>
     </div>
@@ -52,32 +63,34 @@ const months = Array.from(monthMap.values());
         <button
           type="button"
           data-month-filter="all"
-          data-month-label=""
+          data-month-label-id=""
+          data-month-label-en=""
           class="month-btn px-4 py-1.5 text-sm font-semibold border transition-colors cursor-pointer bg-[#1f4e78] text-white border-[#1f4e78]"
         >
-          Semua ({allLogs.length})
+          <span data-i18n="logbook.all">Semua</span> ({allLogs.length})
         </button>
         {months.map((m) => (
           <button
             type="button"
             data-month-filter={m.key}
-            data-month-label={m.label}
+            data-month-label-id={m.labelId}
+            data-month-label-en={m.labelEn}
             class="month-btn px-4 py-1.5 text-sm font-semibold border transition-colors cursor-pointer bg-white text-[#18221c] border-[#dce4dc] hover:border-[#1f4e78] hover:text-[#1f4e78]"
           >
-            {m.label} ({m.count})
+            <span data-id-text={m.labelId} data-en-text={m.labelEn}>{m.labelId}</span> ({m.count})
           </button>
         ))}
       </div>
 
       <div class="flex items-center gap-2 text-sm">
-        <span class="text-slate-500 font-medium">Urutkan:</span>
+        <span class="text-slate-500 font-medium" data-i18n="logbook.sortLabel">Urutkan:</span>
         <select
           id="month-sort"
           aria-label="Urutkan momen"
           class="px-3 py-1.5 bg-white border border-[#dce4dc] text-[#18221c] font-semibold focus:outline-none focus:border-[#1f4e78] cursor-pointer"
         >
-          <option value="desc">Terbaru</option>
-          <option value="asc">Terlama</option>
+          <option value="desc" data-i18n="logbook.sortDesc">Terbaru</option>
+          <option value="asc" data-i18n="logbook.sortAsc">Terlama</option>
         </select>
       </div>
     </div>
@@ -101,7 +114,11 @@ const months = Array.from(monthMap.values());
       ))}
     </div>
 
-    <p id="empty-state" class="hidden text-center text-slate-500 py-16 bg-[#f4f6f4] border border-[#dce4dc] text-lg">
+    <p
+      id="empty-state"
+      data-i18n="logbook.empty"
+      class="hidden text-center text-slate-500 py-16 bg-[#f4f6f4] border border-[#dce4dc] text-lg"
+    >
       Belum ada catatan momen untuk bulan ini.
     </p>
   </section>
@@ -116,7 +133,13 @@ const months = Array.from(monthMap.values());
       const monthTitle = document.getElementById('active-month-title');
       const monthCount = document.getElementById('active-month-count');
 
-      const applyFilter = (selected: string, label: string) => {
+      let currentSelected = 'all';
+      let currentBtn: HTMLButtonElement | null = buttons[0] ?? null;
+
+      const applyFilter = (selected: string, btn: HTMLButtonElement | null) => {
+        currentSelected = selected;
+        currentBtn = btn;
+        const lang = document.documentElement.dataset.lang === 'en' ? 'en' : 'id';
         const items = Array.from(document.querySelectorAll<HTMLElement>('#logbook-grid .log-item'));
         let visibleCount = 0;
 
@@ -131,8 +154,13 @@ const months = Array.from(monthMap.values());
             monthHeader.classList.add('hidden');
             monthHeader.classList.remove('flex');
           } else {
+            const label =
+              lang === 'en'
+                ? (btn?.dataset.monthLabelEn ?? '')
+                : (btn?.dataset.monthLabelId ?? '');
+            const unit = lang === 'en' ? 'Moments' : 'Momen';
             monthTitle.textContent = label;
-            monthCount.textContent = `${visibleCount} Momen`;
+            monthCount.textContent = `${visibleCount} ${unit}`;
             monthHeader.classList.remove('hidden');
             monthHeader.classList.add('flex');
           }
@@ -155,7 +183,6 @@ const months = Array.from(monthMap.values());
       buttons.forEach((btn) => {
         btn.addEventListener('click', () => {
           const selected = btn.dataset.monthFilter ?? 'all';
-          const label = btn.dataset.monthLabel ?? '';
 
           buttons.forEach((b) => {
             const active = b === btn;
@@ -164,12 +191,18 @@ const months = Array.from(monthMap.values());
               : 'month-btn px-4 py-1.5 text-sm font-semibold border transition-colors cursor-pointer bg-white text-[#18221c] border-[#dce4dc] hover:border-[#1f4e78] hover:text-[#1f4e78]';
           });
 
-          applyFilter(selected, label);
+          applyFilter(selected, btn);
         });
       });
 
       sortSelect?.addEventListener('change', () => {
         applySort(sortSelect.value);
+      });
+
+      window.addEventListener('langchange', () => {
+        if (currentSelected !== 'all') {
+          applyFilter(currentSelected, currentBtn);
+        }
       });
     });
   </script>

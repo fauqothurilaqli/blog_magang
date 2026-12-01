@@ -11,17 +11,17 @@ interface Props {
 
 const {
   title,
-  description = 'Blog catatan harian, progres proyek, dan dokumentasi kegiatan selama magang.',
+  description = 'Blog catatan magang dan dokumentasi kegiatan Muhammad Fauqo Thuril Aqli di Kumtura Digital Solution.',
   fullBleedHero = false,
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
 
 const navLinks = [
-  { href: '/', label: 'Beranda' },
-  { href: '/logbook', label: 'Logbook' },
-  { href: '/dokumentasi', label: 'Dokumentasi' },
-  { href: '/tentang', label: 'Tentang' },
+  { href: '/', label: 'Beranda', i18nKey: 'nav.home' },
+  { href: '/logbook', label: 'Logbook', i18nKey: 'nav.logbook' },
+  { href: '/dokumentasi', label: 'Dokumentasi', i18nKey: 'nav.docs' },
+  { href: '/tentang', label: 'Tentang', i18nKey: 'nav.about' },
 ];
 
 const isActive = (href: string) => {
@@ -43,7 +43,7 @@ const isActive = (href: string) => {
       href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Onest:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <title>{title} | Blog Magang</title>
+    <title>{title} | Catatan Magang Thuril</title>
     <ClientRouter />
   </head>
   <body class="min-h-screen flex flex-col w-full bg-white">
@@ -56,18 +56,10 @@ const isActive = (href: string) => {
       ]}
     >
       <div class="w-full px-6 sm:px-10 lg:px-14 h-20 flex items-center justify-between gap-4">
-        <!-- Geometric Logo + Brand -->
-        <a href="/" class="flex items-center gap-2.5 group shrink-0">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 28 28"
-            class="w-7 h-7"
-            fill="currentColor"
-          >
-            <path d="M14 2L2 24h6.5l5.5-10.5L19.5 24H26L14 2z" />
-            <circle cx="14" cy="21" r="2.8" fill="#5e8c3e" />
-          </svg>
-          <span class="font-bold text-lg tracking-tight">BlogMagang</span>
+        <!-- Typographic Wordmark -->
+        <a href="/" class="flex items-baseline gap-2 group shrink-0">
+          <span class="font-bold text-lg tracking-tight">Thuril</span>
+          <span class="text-xs font-medium opacity-75 hidden sm:inline" data-i18n="nav.brandSub">Catatan Magang</span>
         </a>
 
         <!-- Center Liquid Glass Nav Pill with Click-Triggered Sliding Indicator -->
@@ -81,15 +73,16 @@ const isActive = (href: string) => {
             aria-hidden="true"
             class="absolute top-1 bottom-1 left-0 rounded-full bg-white shadow-sm pointer-events-none opacity-0 transition-[transform,width,opacity,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
           ></span>
-          {navLinks.map(({ href, label }) => {
+          {navLinks.map(({ href, label, i18nKey }) => {
             const active = isActive(href);
             return (
               <a
                 href={href}
                 data-nav-link
                 data-href={href}
+                data-i18n={i18nKey}
                 class:list={[
-                  'relative z-10 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-colors duration-200',
+                  'relative z-10 px-4 py-2 rounded-full text-xs font-semibold tracking-wide transition-colors duration-200',
                   active ? 'text-[#1f4e78]' : 'opacity-85 hover:opacity-100',
                 ]}
               >
@@ -99,17 +92,48 @@ const isActive = (href: string) => {
           })}
         </nav>
 
-        <!-- Mobile Menu Button -->
-        <button
-          id="mobile-menu-btn"
-          type="button"
-          class="liquid-glass-pill md:hidden p-2.5 rounded-full transition-colors"
-          aria-label="Buka menu navigasi"
-          aria-expanded="false"
-        >
-          <Menu id="menu-icon-open" class="w-5 h-5" />
-          <X id="menu-icon-close" class="w-5 h-5 hidden" />
-        </button>
+        <!-- Right Controls: Sliding ID/EN Language Toggle + Mobile Menu -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <div
+            id="lang-switch"
+            role="group"
+            aria-label="Pilih bahasa"
+            class="liquid-glass-pill relative inline-grid grid-cols-2 items-center p-1 rounded-full select-none"
+          >
+            <span
+              id="lang-slider"
+              aria-hidden="true"
+              class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-white shadow-xs pointer-events-none transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            ></span>
+            <button
+              type="button"
+              data-set-lang="id"
+              aria-pressed="true"
+              class="relative z-10 px-3 py-1.5 rounded-full text-xs font-bold tracking-wider transition-colors cursor-pointer"
+            >
+              ID
+            </button>
+            <button
+              type="button"
+              data-set-lang="en"
+              aria-pressed="false"
+              class="relative z-10 px-3 py-1.5 rounded-full text-xs font-bold tracking-wider transition-colors cursor-pointer"
+            >
+              EN
+            </button>
+          </div>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="liquid-glass-pill md:hidden p-2.5 rounded-full transition-colors"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+          >
+            <Menu id="menu-icon-open" class="w-5 h-5" />
+            <X id="menu-icon-close" class="w-5 h-5 hidden" />
+          </button>
+        </div>
       </div>
 
       <!-- Mobile Menu with Smooth Slide Animation -->
@@ -119,12 +143,13 @@ const isActive = (href: string) => {
         aria-label="Navigasi mobile"
       >
         <div class="px-6 py-4 space-y-1.5 border-t border-white/20">
-          {navLinks.map(({ href, label }) => (
+          {navLinks.map(({ href, label, i18nKey }) => (
             <a
               href={href}
               data-mobile-link
               data-href={href}
-              class="block px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors"
+              data-i18n={i18nKey}
+              class="block px-4 py-3 rounded-full text-sm font-semibold transition-colors"
             >
               {label}
             </a>
@@ -137,19 +162,32 @@ const isActive = (href: string) => {
       <slot />
     </main>
 
-    <footer class="w-full border-t border-slate-200 bg-white mt-16">
+    <footer class="w-full border-t border-[#dce4dc] bg-white mt-16">
       <div class="w-full px-6 sm:px-10 lg:px-14 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
-        <p>&copy; {new Date().getFullYear()} BlogMagang. Dibuat dengan Astro &amp; Tailwind CSS.</p>
-        <div class="flex items-center gap-6 font-semibold text-xs uppercase tracking-wider">
-          <a href="/logbook" class="hover:text-[#1f4e78] transition-colors">Logbook</a>
-          <a href="/dokumentasi" class="hover:text-[#1f4e78] transition-colors">Dokumentasi</a>
-          <a href="/tentang" class="hover:text-[#1f4e78] transition-colors">Tentang</a>
+        <p>
+          &copy; {new Date().getFullYear()}{' '}
+          <span data-i18n="footer.copy">Muhammad Fauqo Thuril Aqli &middot; Magang di Kumtura Digital Solution.</span>
+        </p>
+        <div class="flex items-center gap-6 font-medium text-sm">
+          <a href="/logbook" data-i18n="nav.logbook" class="hover:text-[#1f4e78] transition-colors">Logbook</a>
+          <a href="/dokumentasi" data-i18n="nav.docs" class="hover:text-[#1f4e78] transition-colors">Dokumentasi</a>
+          <a href="/tentang" data-i18n="nav.about" class="hover:text-[#1f4e78] transition-colors">Tentang</a>
         </div>
       </div>
     </footer>
 
     <script>
+      import { uiTranslations, type Lang } from '../i18n/translations';
+
       let initialized = false;
+
+      const getSavedLang = (): Lang => {
+        try {
+          return localStorage.getItem('blog-lang') === 'en' ? 'en' : 'id';
+        } catch {
+          return 'id';
+        }
+      };
 
       const matchPath = (href: string, pathname: string) => {
         if (href === '/') return pathname === '/';
@@ -161,6 +199,50 @@ const isActive = (href: string) => {
         if (!hero) return true;
         const rect = hero.getBoundingClientRect();
         return rect.bottom <= 88;
+      };
+
+      const syncLangToggleVisual = (lang: Lang) => {
+        const slider = document.getElementById('lang-slider');
+        const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-set-lang]'));
+        const light = isOnLightSurface();
+
+        if (slider) {
+          slider.style.transform = lang === 'en' ? 'translateX(100%)' : 'translateX(0%)';
+          slider.classList.toggle('bg-[#1f4e78]', light);
+          slider.classList.toggle('bg-white', !light);
+        }
+
+        buttons.forEach((btn) => {
+          const active = btn.dataset.setLang === lang;
+          btn.setAttribute('aria-pressed', String(active));
+          btn.classList.toggle('text-white', active && light);
+          btn.classList.toggle('text-[#1f4e78]', active && !light);
+          btn.classList.toggle('opacity-80', !active);
+          btn.classList.toggle('opacity-100', active);
+        });
+      };
+
+      const applyLanguage = (lang: Lang) => {
+        document.documentElement.lang = lang;
+        document.documentElement.dataset.lang = lang;
+
+        const dict = uiTranslations[lang];
+
+        document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {
+          const key = el.dataset.i18n;
+          if (key && dict[key] !== undefined) {
+            el.textContent = dict[key];
+          }
+        });
+
+        document.querySelectorAll<HTMLElement>('[data-id-text][data-en-text]').forEach((el) => {
+          el.textContent = lang === 'en' ? (el.dataset.enText ?? '') : (el.dataset.idText ?? '');
+        });
+
+        syncLangToggleVisual(lang);
+        updateNavSlider(false);
+
+        window.dispatchEvent(new CustomEvent('langchange', { detail: { lang } }));
       };
 
       const syncGlassTheme = () => {
@@ -197,6 +279,8 @@ const isActive = (href: string) => {
           link.classList.toggle('text-white', active && light);
           link.classList.toggle('text-[#1f4e78]', active && !light);
         });
+
+        syncLangToggleVisual(getSavedLang());
       };
 
       const updateNavSlider = (animate = true, forcedTarget?: HTMLAnchorElement) => {
@@ -252,10 +336,22 @@ const isActive = (href: string) => {
         initialized = true;
 
         const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
-
         links.forEach((link) => {
           link.addEventListener('click', () => {
             updateNavSlider(true, link);
+          });
+        });
+
+        const langButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-set-lang]'));
+        langButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const nextLang: Lang = btn.dataset.setLang === 'en' ? 'en' : 'id';
+            try {
+              localStorage.setItem('blog-lang', nextLang);
+            } catch {
+              // ignore storage errors
+            }
+            applyLanguage(nextLang);
           });
         });
 
@@ -292,6 +388,7 @@ const isActive = (href: string) => {
       document.addEventListener('astro:page-load', () => {
         bindEventsOnce();
         syncGlassTheme();
+        applyLanguage(getSavedLang());
         updateNavSlider(!firstLoad);
         closeMobileMenu();
         firstLoad = false;
