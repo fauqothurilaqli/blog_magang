@@ -1,0 +1,203 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LogCard from '../components/LogCard.astro';
+import { galleryEn } from '../i18n/translations';
+
+const allLogs = (await getCollection('logbook', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const allPhotos = (await getCollection('gallery')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const featuredLogs = allLogs.filter((l) => l.data.featured);
+const importantLogs = featuredLogs.length > 0 ? featuredLogs : allLogs.slice(0, 3);
+const importantImages = new Set(importantLogs.map((l) => l.data.coverImage).filter(Boolean));
+const importantTitles = new Set(importantLogs.map((l) => l.data.title.toLowerCase()));
+
+const latestPhotos = allPhotos
+  .filter(
+    (photo) =>
+      !importantImages.has(photo.data.image) &&
+      !importantTitles.has(photo.data.title.toLowerCase())
+  )
+  .slice(0, 4);
+
+const teamMembers = [
+  'Thuril',
+  'Ben',
+  'Timothy',
+  'Jek',
+  'Dwi',
+  'Jeni',
+  'Catur',
+  'Dini',
+  'Kak Dede',
+  'Kak Wira',
+  'Kak Bayu',
+  'Kak Awy',
+  'Kak Yastika',
+  'Kak Yogi',
+];
+---
+
+<BaseLayout title="Blog Magang">
+  <!-- Blog Magang Header -->
+  <section class="w-full px-6 sm:px-10 lg:px-14 pt-10 pb-8">
+    <div class="border-b border-[#111518]/15 pb-10 grid lg:grid-cols-12 gap-8 items-end">
+      <div class="lg:col-span-8 space-y-4">
+        <div class="inline-flex items-center gap-2 text-xs font-semibold text-[#4c5663]">
+          <span class="w-0.5 h-3.5 bg-[#111518]" aria-hidden="true"></span>
+          <span>Kumtura Digital Solution &middot; <span data-i18n="home.card1Foot">Agustus – Des 2026</span></span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight leading-tight text-[#111518]">
+          <span data-i18n="home.heroTitle1">Catatan Magang di</span>{' '}
+          <span class="text-[#4c5663]" data-i18n="home.heroTitle2">Kumtura Digital Solution</span>
+        </h1>
+        <p class="text-base text-[#4c5663] max-w-2xl leading-relaxed" data-i18n="home.heroDesc">
+          Jurnal kerja Muhammad Fauqo Thuril Aqli selama Agustus – Desember 2026: mengerjakan page builder, template undangan digital, diskusi tim, dan dokumentasi kegiatan lapangan.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a
+            href="/logbook"
+            class="neu-btn-dark px-5 py-2.5 rounded-full text-xs font-bold tracking-wide"
+            data-i18n="nav.logbook"
+          >
+            Logbook
+          </a>
+          <a
+            href="/dokumentasi"
+            class="neu-btn px-5 py-2.5 rounded-full text-[#111518] text-xs font-bold tracking-wide"
+            data-i18n="nav.docs"
+          >
+            Dokumentasi
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 grid grid-cols-3 gap-4 border-t lg:border-t-0 lg:border-l border-[#111518]/12 pt-6 lg:pt-0 lg:pl-8">
+        <div>
+          <div class="text-2xl sm:text-3xl font-bold text-[#111518]">{allLogs.length}</div>
+          <div class="text-xs text-[#4c5663] mt-0.5" data-i18n="home.card2Unit">Logbook</div>
+        </div>
+        <div>
+          <div class="text-2xl sm:text-3xl font-bold text-[#111518]">{allPhotos.length}</div>
+          <div class="text-xs text-[#4c5663] mt-0.5" data-i18n="home.card5Unit">Foto</div>
+        </div>
+        <div>
+          <div class="text-2xl sm:text-3xl font-bold text-[#111518]">{teamMembers.length}</div>
+          <div class="text-xs text-[#4c5663] mt-0.5" data-i18n="home.card6Unit">Orang</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Members Marquee Strip -->
+  <section class="w-full border-b border-[#111518]/12 py-3.5 overflow-hidden">
+    <div class="animate-marquee flex items-center gap-10 px-6">
+      {[...teamMembers, ...teamMembers].map((name) => (
+        <div class="inline-flex items-center gap-10 text-[#4c5663] font-semibold text-sm shrink-0">
+          <span>{name}</span>
+          <span class="w-1 h-1 rounded-full bg-[#111518]/35" aria-hidden="true"></span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Momen Penting Section -->
+  <section id="momen-penting" class="w-full px-6 sm:px-10 lg:px-14 py-12">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+      <div>
+        <h2 class="text-3xl sm:text-4xl font-bold text-[#111518]" data-i18n="home.momentsTitle">Momen Penting</h2>
+        <p class="text-sm sm:text-base text-[#4c5663] mt-1" data-i18n="home.momentsSub">
+          Catatan momen yang paling berkesan selama magang.
+        </p>
+      </div>
+      <a
+        href="/logbook"
+        data-i18n="home.momentsLink"
+        class="neu-btn px-5 py-2.5 rounded-xl text-sm font-bold text-[#111518] shrink-0"
+      >
+        Lihat semua logbook
+      </a>
+    </div>
+
+    <div
+      class:list={[
+        'grid gap-7',
+        importantLogs.length === 1
+          ? 'grid-cols-1'
+          : importantLogs.length === 2 || importantLogs.length === 4
+            ? 'grid-cols-1 md:grid-cols-2'
+            : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3',
+      ]}
+    >
+      {importantLogs.map((entry) => <LogCard entry={entry} />)}
+    </div>
+  </section>
+
+  <!-- Documentation Preview Section -->
+  <section class="w-full px-6 sm:px-10 lg:px-14 py-10">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+      <div>
+        <h2 class="text-3xl sm:text-4xl font-bold text-[#111518]" data-i18n="home.docsTitle">Dokumentasi Kegiatan</h2>
+        <p class="text-sm sm:text-base text-[#4c5663] mt-1" data-i18n="home.docsSub">
+          Potret suasana kerja, diskusi, dan kebersamaan tim.
+        </p>
+      </div>
+      <a
+        href="/dokumentasi"
+        data-i18n="home.docsLink"
+        class="neu-btn px-5 py-2.5 rounded-xl text-sm font-bold text-[#111518] shrink-0"
+      >
+        Buka semua foto
+      </a>
+    </div>
+
+    <div
+      class:list={[
+        'grid gap-7',
+        latestPhotos.length <= 3
+          ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
+          : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4',
+      ]}
+    >
+      {latestPhotos.map((photo) => {
+        const photoEn = galleryEn[photo.id];
+        return (
+          <a
+            href="/dokumentasi"
+            class="group editorial-surface editorial-surface-hover rounded-xl overflow-hidden flex flex-col"
+          >
+            <div class="aspect-4/3 overflow-hidden bg-[#d5dae2]">
+              <img
+                src={photo.data.image}
+                alt={photo.data.title}
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+            <div class="p-4">
+              <span
+                class="text-xs font-semibold text-[#4c5663] block"
+                data-id-text={photo.data.moment}
+                data-en-text={photoEn?.moment ?? photo.data.moment}
+              >
+                {photo.data.moment}
+              </span>
+              <p
+                class="text-base font-bold text-[#111518] line-clamp-1 mt-0.5"
+                data-id-text={photo.data.title}
+                data-en-text={photoEn?.title ?? photo.data.title}
+              >
+                {photo.data.title}
+              </p>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>

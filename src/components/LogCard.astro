@@ -33,14 +33,14 @@ const formattedDateEn = new Intl.DateTimeFormat("en-US", {
 ---
 
 <article
-  class="group bg-[#f4f6f4] rounded-none overflow-hidden border border-[#dce4dc] hover:border-[#1f4e78] transition-colors flex flex-col"
+  class="group editorial-surface editorial-surface-hover rounded-xl overflow-hidden flex flex-col"
   data-moment={moment}
   data-category={category}
 >
   {coverImage && (
     <a
       href={`/logbook/${entry.id}`}
-      class="block aspect-16/9 overflow-hidden bg-[#e4ece4] border-b border-[#dce4dc]"
+      class="block aspect-16/9 overflow-hidden bg-[#d5dae2]"
     >
       <img
         src={coverImage}
@@ -51,17 +51,17 @@ const formattedDateEn = new Intl.DateTimeFormat("en-US", {
     </a>
   )}
 
-  <div class="p-6 flex-1 flex flex-col">
+  <div class="p-5 flex-1 flex flex-col">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs">
       <span
-        class="font-bold text-[#1f4e78]"
+        class="px-2.5 py-0.5 rounded-full border border-[#111518]/15 font-semibold text-[#111518]"
         data-id-text={moment}
         data-en-text={en?.moment ?? moment}
       >
         {moment}
       </span>
       <span
-        class="text-slate-500 font-medium"
+        class="text-[#4c5663] font-medium"
         data-id-text={formattedDateId}
         data-en-text={formattedDateEn}
       >
@@ -69,7 +69,7 @@ const formattedDateEn = new Intl.DateTimeFormat("en-US", {
       </span>
     </div>
 
-    <h3 class="text-xl font-bold text-[#18221c] group-hover:text-[#1f4e78] transition-colors mb-2 leading-snug">
+    <h3 class="text-xl font-bold text-[#111518] group-hover:text-[#4c5663] transition-colors mb-2 leading-snug">
       <a
         href={`/logbook/${entry.id}`}
         data-id-text={title}
@@ -80,16 +80,18 @@ const formattedDateEn = new Intl.DateTimeFormat("en-US", {
     </h3>
 
     <p
-      class="text-sm text-slate-600 line-clamp-3 mb-5 flex-1 leading-relaxed"
+      class="text-sm text-[#4c5663] line-clamp-3 mb-5 flex-1 leading-relaxed"
       data-id-text={description}
       data-en-text={en?.description ?? description}
     >
       {description}
     </p>
 
-    <div class="pt-4 border-t border-[#dce4dc] flex items-center justify-between gap-2 text-xs">
+    <div class="neu-divider mb-4"></div>
+
+    <div class="flex items-center justify-between gap-2 text-xs">
       <span
-        class="text-slate-500 font-medium"
+        class="text-[#4c5663] font-medium"
         data-id-text={category}
         data-en-text={en?.category ?? category}
       >
@@ -98,7 +100,7 @@ const formattedDateEn = new Intl.DateTimeFormat("en-US", {
       <a
         href={`/logbook/${entry.id}`}
         data-i18n="card.read"
-        class="font-bold text-[#18221c] group-hover:text-[#4f772d] underline underline-offset-4 transition-colors"
+        class="neu-btn px-3.5 py-1.5 rounded-full font-bold text-[#111518]"
       >
         Baca catatan
       </a>

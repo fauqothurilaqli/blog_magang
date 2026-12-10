@@ -17,25 +17,25 @@ const techStack = [
   title="Tentang Magang"
   description="Profil peserta magang, informasi perusahaan, peran, tanggung jawab, dan tujuan magang di Kumtura Digital Solution."
 >
-  <section class="w-full px-6 sm:px-10 lg:px-14 py-12 space-y-12">
-    <!-- 1. Tentang Magang + Pasfoto di Kanan -->
-    <header class="pb-8 border-b border-[#dce4dc] flex flex-col md:flex-row md:items-center justify-between gap-8">
+  <section class="w-full px-6 sm:px-10 lg:px-14 py-10 space-y-10">
+    <!-- 1. Tentang Magang + Pasfoto Berbingkai Neumorphism di Kanan -->
+    <header class="neu-raised rounded-3xl p-7 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
       <div class="max-w-3xl">
-        <h1 class="text-4xl sm:text-5xl font-bold text-[#18221c] tracking-tight mb-3" data-i18n="about.title">
+        <h1 class="text-4xl sm:text-5xl font-bold text-[#111518] tracking-tight mb-3" data-i18n="about.title">
           Tentang Magang
         </h1>
-        <p class="text-lg text-slate-600 leading-relaxed" data-i18n="about.intro">
+        <p class="text-lg text-[#4c5663] leading-relaxed" data-i18n="about.intro">
           Ringkasan profil saya selama menjalani program magang di Kumtura Digital Solution, fokus pekerjaan pada page builder dan template undangan digital, serta hal-hal yang ingin dicapai selama periode magang.
         </p>
       </div>
 
       <div class="shrink-0 self-start md:self-center">
-        <div class="p-2 bg-white border-2 border-[#1f4e78]">
-          <div class="border border-[#dce4dc] overflow-hidden w-36 sm:w-40 aspect-3/4 bg-[#f4f6f4]">
+        <div class="neu-raised rounded-2xl p-2.5">
+          <div class="neu-inset-sm rounded-xl p-1.5 overflow-hidden w-36 sm:w-40 aspect-3/4">
             <img
               src="/images/pasfoto-thuril.jpg"
               alt="Pasfoto Muhammad Fauqo Thuril Aqli"
-              class="w-full h-full object-cover object-top"
+              class="w-full h-full object-cover object-top rounded-lg"
             />
           </div>
         </div>
@@ -44,26 +44,26 @@ const techStack = [
 
     <!-- 2. Informasi Peserta -->
     <div>
-      <h2 class="text-xl font-bold text-[#18221c] mb-4" data-i18n="about.infoTitle">Informasi Peserta</h2>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="p-5 bg-[#f4f6f4] border border-[#dce4dc]">
-          <div class="text-xs font-medium text-slate-500 mb-1.5" data-i18n="about.infoName">Nama</div>
-          <div class="font-bold text-lg text-[#18221c] leading-snug">Muhammad Fauqo Thuril Aqli</div>
+      <h2 class="text-xl font-bold text-[#111518] mb-5" data-i18n="about.infoTitle">Informasi Peserta</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="neu-raised rounded-2xl p-5">
+          <div class="text-xs font-medium text-[#6b7585] mb-1.5" data-i18n="about.infoName">Nama</div>
+          <div class="font-bold text-lg text-[#111518] leading-snug">Muhammad Fauqo Thuril Aqli</div>
         </div>
 
-        <div class="p-5 bg-[#f4f6f4] border border-[#dce4dc]">
-          <div class="text-xs font-medium text-slate-500 mb-1.5" data-i18n="about.infoCampus">Asal Kampus</div>
-          <div class="font-bold text-lg text-[#18221c] leading-snug">Universitas Pendidikan Ganesha</div>
+        <div class="neu-raised rounded-2xl p-5">
+          <div class="text-xs font-medium text-[#6b7585] mb-1.5" data-i18n="about.infoCampus">Asal Kampus</div>
+          <div class="font-bold text-lg text-[#111518] leading-snug">Universitas Pendidikan Ganesha</div>
         </div>
 
-        <div class="p-5 bg-[#f4f6f4] border border-[#dce4dc]">
-          <div class="text-xs font-medium text-slate-500 mb-1.5" data-i18n="about.infoCompany">Perusahaan</div>
-          <div class="font-bold text-lg text-[#18221c] leading-snug">Kumtura Digital Solution</div>
+        <div class="neu-raised rounded-2xl p-5">
+          <div class="text-xs font-medium text-[#6b7585] mb-1.5" data-i18n="about.infoCompany">Perusahaan</div>
+          <div class="font-bold text-lg text-[#111518] leading-snug">Kumtura Digital Solution</div>
         </div>
 
-        <div class="p-5 bg-[#f4f6f4] border border-[#dce4dc]">
-          <div class="text-xs font-medium text-slate-500 mb-1.5" data-i18n="about.infoPeriod">Periode Magang</div>
-          <div class="font-bold text-lg text-[#18221c] leading-snug" data-i18n="about.infoPeriodVal">
+        <div class="neu-raised rounded-2xl p-5">
+          <div class="text-xs font-medium text-[#6b7585] mb-1.5" data-i18n="about.infoPeriod">Periode Magang</div>
+          <div class="font-bold text-lg text-[#111518] leading-snug" data-i18n="about.infoPeriodVal">
             Agustus 2026 – Desember 2026
           </div>
         </div>
@@ -71,30 +71,32 @@ const techStack = [
     </div>
 
     <!-- 3. Tentang Saya & 4. Fokus Pekerjaan & Teknologi -->
-    <div class="grid lg:grid-cols-12 gap-6">
-      <div class="lg:col-span-6 bg-[#f4f6f4] border border-[#dce4dc] p-6 sm:p-8">
-        <h2 class="text-2xl font-bold text-[#18221c] mb-4" data-i18n="about.meTitle">Tentang Saya</h2>
-        <p class="text-slate-600 text-base leading-relaxed mb-4" data-i18n="about.meP1">
+    <div class="grid lg:grid-cols-12 gap-7">
+      <div class="lg:col-span-6 neu-raised rounded-3xl p-7 sm:p-8">
+        <h2 class="text-2xl font-bold text-[#111518] mb-4" data-i18n="about.meTitle">Tentang Saya</h2>
+        <p class="text-[#4c5663] text-base leading-relaxed mb-4" data-i18n="about.meP1">
           Saya Muhammad Fauqo Thuril Aqli, mahasiswa dari Universitas Pendidikan Ganesha yang berfokus pada pengembangan web dan desain antarmuka.
         </p>
-        <p class="text-slate-600 text-base leading-relaxed" data-i18n="about.meP2">
+        <p class="text-[#4c5663] text-base leading-relaxed" data-i18n="about.meP2">
           Melalui program magang di Kumtura Digital Solution, saya menerapkan ilmu perkuliahan langsung ke proyek produksi sekaligus mencatat momen-momen penting perjalanan kerja di blog ini.
         </p>
       </div>
 
-      <div class="lg:col-span-6 bg-[#f4f6f4] border border-[#dce4dc] p-6 sm:p-8 flex flex-col justify-between">
+      <div class="lg:col-span-6 neu-raised rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
         <div>
-          <h2 class="text-2xl font-bold text-[#18221c] mb-4" data-i18n="about.focusTitle">
+          <h2 class="text-2xl font-bold text-[#111518] mb-4" data-i18n="about.focusTitle">
             Fokus Pekerjaan &amp; Teknologi
           </h2>
-          <p class="text-slate-600 text-base leading-relaxed mb-6" data-i18n="about.focusBody">
+          <p class="text-[#4c5663] text-base leading-relaxed mb-6" data-i18n="about.focusBody">
             Pekerjaan harian saya berpusat pada pengembangan antarmuka web, penyusunan komponen halaman berbasis page builder, dan pembuatan template undangan digital yang rapi di berbagai ukuran layar.
           </p>
         </div>
 
-        <div class="flex flex-wrap gap-2 pt-4 border-t border-[#dce4dc]">
+        <div class="neu-divider mb-5"></div>
+
+        <div class="flex flex-wrap gap-2.5">
           {techStack.map((tech) => (
-            <span class="px-3 py-1 bg-white border border-[#dce4dc] text-[#18221c] text-xs font-semibold">
+            <span class="neu-inset-sm px-3.5 py-1.5 rounded-full text-[#111518] text-xs font-bold">
               {tech}
             </span>
           ))}
@@ -103,60 +105,58 @@ const techStack = [
     </div>
 
     <!-- 5. Peran & Tanggung Jawab -->
-    <div class="border-t border-[#dce4dc] pt-10">
-      <div class="grid lg:grid-cols-12 gap-8">
-        <div class="lg:col-span-4">
-          <h2 class="text-2xl sm:text-3xl font-bold text-[#18221c] mb-3" data-i18n="about.roleTitle">
-            Peran &amp; Tanggung Jawab
-          </h2>
-          <p class="text-sm text-slate-600 leading-relaxed" data-i18n="about.roleSub">
-            Dua tanggung jawab utama yang saya pegang selama magang, dilengkapi pengujian rutin bersama mentor dan tim developer.
+    <div class="grid lg:grid-cols-12 gap-7 items-start">
+      <div class="lg:col-span-4 neu-raised rounded-3xl p-7">
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#111518] mb-3" data-i18n="about.roleTitle">
+          Peran &amp; Tanggung Jawab
+        </h2>
+        <p class="text-sm text-[#4c5663] leading-relaxed" data-i18n="about.roleSub">
+          Dua tanggung jawab utama yang saya pegang selama magang, dilengkapi pengujian rutin bersama mentor dan tim developer.
+        </p>
+      </div>
+
+      <div class="lg:col-span-8 space-y-5">
+        <div class="neu-raised rounded-2xl p-6 sm:p-7">
+          <h3 class="text-lg font-bold text-[#111518] mb-2" data-i18n="about.role1Title">
+            Pengembangan Page Builder
+          </h3>
+          <p class="text-sm sm:text-base text-[#4c5663] leading-relaxed" data-i18n="about.role1Body">
+            Menyusun komponen, mengatur interaksi tata letak, dan menguji alur kerja page builder agar pengguna dapat menyusun serta mengubah isi halaman secara fleksibel tanpa harus menyentuh kode secara langsung.
           </p>
         </div>
 
-        <div class="lg:col-span-8 space-y-4">
-          <div class="bg-white border border-[#dce4dc] p-6">
-            <h3 class="text-lg font-bold text-[#1f4e78] mb-2" data-i18n="about.role1Title">
-              Pengembangan Page Builder
-            </h3>
-            <p class="text-sm sm:text-base text-slate-600 leading-relaxed" data-i18n="about.role1Body">
-              Menyusun komponen, mengatur interaksi tata letak, dan menguji alur kerja page builder agar pengguna dapat menyusun serta mengubah isi halaman secara fleksibel tanpa harus menyentuh kode secara langsung.
-            </p>
-          </div>
-
-          <div class="bg-white border border-[#dce4dc] p-6">
-            <h3 class="text-lg font-bold text-[#4f772d] mb-2" data-i18n="about.role2Title">
-              Pembuatan Template Undangan Digital
-            </h3>
-            <p class="text-sm sm:text-base text-slate-600 leading-relaxed" data-i18n="about.role2Body">
-              Membangun berbagai variasi template undangan digital yang responsif di ponsel maupun desktop, menjaga konsistensi tipografi dan detail visual, serta memperbaiki tampilan berdasarkan evaluasi mentor dan tim.
-            </p>
-          </div>
+        <div class="neu-raised rounded-2xl p-6 sm:p-7">
+          <h3 class="text-lg font-bold text-[#111518] mb-2" data-i18n="about.role2Title">
+            Pembuatan Template Undangan Digital
+          </h3>
+          <p class="text-sm sm:text-base text-[#4c5663] leading-relaxed" data-i18n="about.role2Body">
+            Membangun berbagai variasi template undangan digital yang responsif di ponsel maupun desktop, menjaga konsistensi tipografi dan detail visual, serta memperbaiki tampilan berdasarkan evaluasi mentor dan tim.
+          </p>
         </div>
       </div>
     </div>
 
-    <!-- 6. Tujuan Magang -->
-    <div class="bg-[#182c1f] text-white p-6 sm:p-10">
+    <!-- 6. Tujuan Magang (Dark Neumorphic Surface) -->
+    <div class="neu-dark rounded-3xl text-white p-7 sm:p-10">
       <h2 class="text-2xl sm:text-3xl font-bold pb-4 mb-6 border-b border-white/15" data-i18n="about.goalsTitle">
         Tujuan Magang
       </h2>
 
-      <ul class="grid sm:grid-cols-2 gap-x-8 gap-y-5">
-        <li class="flex items-start gap-3 text-sm sm:text-base text-white/90 leading-relaxed">
-          <span class="w-1.5 h-1.5 bg-[#b7d99b] mt-2.5 shrink-0" aria-hidden="true"></span>
+      <ul class="grid sm:grid-cols-2 gap-5">
+        <li class="neu-dark-inset rounded-2xl p-5 flex items-start gap-3 text-sm sm:text-base text-white/90 leading-relaxed">
+          <span class="w-2 h-2 rounded-full bg-[#d8dbe2] mt-2 shrink-0" aria-hidden="true"></span>
           <span data-i18n="about.goal1">Memahami alur kerja pengembangan produk digital secara langsung di lingkungan industri.</span>
         </li>
-        <li class="flex items-start gap-3 text-sm sm:text-base text-white/90 leading-relaxed">
-          <span class="w-1.5 h-1.5 bg-[#b7d99b] mt-2.5 shrink-0" aria-hidden="true"></span>
+        <li class="neu-dark-inset rounded-2xl p-5 flex items-start gap-3 text-sm sm:text-base text-white/90 leading-relaxed">
+          <span class="w-2 h-2 rounded-full bg-[#d8dbe2] mt-2 shrink-0" aria-hidden="true"></span>
           <span data-i18n="about.goal2">Meningkatkan kemampuan teknis dalam membangun antarmuka web, sistem page builder, dan template yang siap dipakai klien.</span>
         </li>
-        <li class="flex items-start gap-3 text-sm sm:text-base text-white/90 leading-relaxed">
-          <span class="w-1.5 h-1.5 bg-[#b7d99b] mt-2.5 shrink-0" aria-hidden="true"></span>
+        <li class="neu-dark-inset rounded-2xl p-5 flex items-start gap-3 text-sm sm:text-base text-white/90 leading-relaxed">
+          <span class="w-2 h-2 rounded-full bg-[#d8dbe2] mt-2 shrink-0" aria-hidden="true"></span>
           <span data-i18n="about.goal3">Melatih komunikasi, kolaborasi tim, dan pembagian tugas bersama mentor serta rekan magang.</span>
         </li>
-        <li class="flex items-start gap-3 text-sm sm:text-base text-white/90 leading-relaxed">
-          <span class="w-1.5 h-1.5 bg-[#b7d99b] mt-2.5 shrink-0" aria-hidden="true"></span>
+        <li class="neu-dark-inset rounded-2xl p-5 flex items-start gap-3 text-sm sm:text-base text-white/90 leading-relaxed">
+          <span class="w-2 h-2 rounded-full bg-[#d8dbe2] mt-2 shrink-0" aria-hidden="true"></span>
           <span data-i18n="about.goal4">Menyusun hasil kerja dan catatan pengalaman magang sebagai dokumentasi portofolio pribadi.</span>
         </li>
       </ul>

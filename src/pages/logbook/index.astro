@@ -47,25 +47,25 @@ const months = Array.from(monthMap.values());
   title="Logbook Magang"
   description="Kumpulan catatan momen berkesan, proyek, dan pengalaman selama kegiatan magang."
 >
-  <section class="w-full px-6 sm:px-10 lg:px-14 py-12">
-    <div class="mb-8 pb-6 border-b border-[#dce4dc]">
-      <h1 class="text-4xl sm:text-5xl font-bold text-[#18221c] tracking-tight" data-i18n="logbook.title">
+  <section class="w-full px-6 sm:px-10 lg:px-14 py-10">
+    <div class="neu-raised rounded-3xl p-7 sm:p-9 mb-8">
+      <h1 class="text-4xl sm:text-5xl font-bold text-[#111518] tracking-tight" data-i18n="logbook.title">
         Catatan Momen Magang
       </h1>
-      <p class="text-lg text-slate-600 mt-2" data-i18n="logbook.sub">
+      <p class="text-lg text-[#4c5663] mt-2" data-i18n="logbook.sub">
         Kumpulan momen penting, pekerjaan, dan cerita yang saya ingat selama menjalani magang.
       </p>
     </div>
 
     <!-- Filter Bulan & Urutan -->
     <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
-      <div class="flex flex-wrap gap-2" id="month-filters" role="group" aria-label="Filter per bulan">
+      <div class="flex flex-wrap gap-2.5" id="month-filters" role="group" aria-label="Filter per bulan">
         <button
           type="button"
           data-month-filter="all"
           data-month-label-id=""
           data-month-label-en=""
-          class="month-btn px-4 py-1.5 text-sm font-semibold border transition-colors cursor-pointer bg-[#1f4e78] text-white border-[#1f4e78]"
+          class="month-btn px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer neu-btn-active"
         >
           <span data-i18n="logbook.all">Semua</span> ({allLogs.length})
         </button>
@@ -75,19 +75,19 @@ const months = Array.from(monthMap.values());
             data-month-filter={m.key}
             data-month-label-id={m.labelId}
             data-month-label-en={m.labelEn}
-            class="month-btn px-4 py-1.5 text-sm font-semibold border transition-colors cursor-pointer bg-white text-[#18221c] border-[#dce4dc] hover:border-[#1f4e78] hover:text-[#1f4e78]"
+            class="month-btn px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer neu-btn text-[#111518]"
           >
             <span data-id-text={m.labelId} data-en-text={m.labelEn}>{m.labelId}</span> ({m.count})
           </button>
         ))}
       </div>
 
-      <div class="flex items-center gap-2 text-sm">
-        <span class="text-slate-500 font-medium" data-i18n="logbook.sortLabel">Urutkan:</span>
+      <div class="flex items-center gap-2.5 text-sm">
+        <span class="text-[#4c5663] font-medium" data-i18n="logbook.sortLabel">Urutkan:</span>
         <select
           id="month-sort"
           aria-label="Urutkan momen"
-          class="px-3 py-1.5 bg-white border border-[#dce4dc] text-[#18221c] font-semibold focus:outline-none focus:border-[#1f4e78] cursor-pointer"
+          class="neu-inset-sm px-4 py-2 rounded-xl text-[#111518] font-semibold focus:outline-none cursor-pointer"
         >
           <option value="desc" data-i18n="logbook.sortDesc">Terbaru</option>
           <option value="asc" data-i18n="logbook.sortAsc">Terlama</option>
@@ -95,14 +95,14 @@ const months = Array.from(monthMap.values());
       </div>
     </div>
 
-    <!-- Header Bulan Aktif (hanya muncul saat filter bulan tertentu dipilih) -->
-    <div id="active-month-header" class="hidden items-baseline justify-between gap-4 pb-3 mb-6 border-b border-[#dce4dc]">
-      <h2 id="active-month-title" class="text-2xl font-bold text-[#18221c]"></h2>
-      <span id="active-month-count" class="text-xs font-bold uppercase tracking-wider text-[#4f772d]"></span>
+    <!-- Header Bulan Aktif -->
+    <div id="active-month-header" class="hidden items-baseline justify-between gap-4 pb-3 mb-6">
+      <h2 id="active-month-title" class="text-2xl font-bold text-[#111518]"></h2>
+      <span id="active-month-count" class="neu-inset-sm px-3 py-1 rounded-full text-xs font-bold text-[#4c5663]"></span>
     </div>
 
     <!-- Grid Padat Semua Momen -->
-    <div id="logbook-grid" class="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+    <div id="logbook-grid" class="grid gap-7 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
       {allLogs.map((entry) => (
         <div
           class="log-item"
@@ -117,7 +117,7 @@ const months = Array.from(monthMap.values());
     <p
       id="empty-state"
       data-i18n="logbook.empty"
-      class="hidden text-center text-slate-500 py-16 bg-[#f4f6f4] border border-[#dce4dc] text-lg"
+      class="hidden text-center text-[#4c5663] py-16 neu-inset rounded-2xl text-lg"
     >
       Belum ada catatan momen untuk bulan ini.
     </p>
@@ -187,8 +187,8 @@ const months = Array.from(monthMap.values());
           buttons.forEach((b) => {
             const active = b === btn;
             b.className = active
-              ? 'month-btn px-4 py-1.5 text-sm font-semibold border transition-colors cursor-pointer bg-[#1f4e78] text-white border-[#1f4e78]'
-              : 'month-btn px-4 py-1.5 text-sm font-semibold border transition-colors cursor-pointer bg-white text-[#18221c] border-[#dce4dc] hover:border-[#1f4e78] hover:text-[#1f4e78]';
+              ? 'month-btn px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer neu-btn-active'
+              : 'month-btn px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer neu-btn text-[#111518]';
           });
 
           applyFilter(selected, btn);

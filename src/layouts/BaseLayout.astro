@@ -11,14 +11,14 @@ interface Props {
 
 const {
   title,
-  description = 'Blog catatan magang dan dokumentasi kegiatan Muhammad Fauqo Thuril Aqli di Kumtura Digital Solution.',
-  fullBleedHero = false,
+  description = 'Portofolio dan blog catatan magang Muhammad Fauqo Thuril Aqli di Kumtura Digital Solution.',
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
 
 const navLinks = [
   { href: '/', label: 'Beranda', i18nKey: 'nav.home' },
+  { href: '/blog-magang', label: 'Blog Magang', i18nKey: 'nav.blogMagang' },
   { href: '/logbook', label: 'Logbook', i18nKey: 'nav.logbook' },
   { href: '/dokumentasi', label: 'Dokumentasi', i18nKey: 'nav.docs' },
   { href: '/tentang', label: 'Tentang', i18nKey: 'nav.about' },
@@ -43,35 +43,32 @@ const isActive = (href: string) => {
       href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Onest:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <title>{title} | Catatan Magang Thuril</title>
+    <title>{title} | Thuril</title>
     <ClientRouter />
   </head>
-  <body class="min-h-screen flex flex-col w-full bg-white">
+  <body class="min-h-screen flex flex-col w-full bg-[#dce0e7] text-[#111518]">
     <header
       id="site-header"
       transition:persist="site-header"
-      class:list={[
-        'liquid-glass-nav fixed top-0 inset-x-0 z-50 w-full',
-        fullBleedHero ? 'text-white' : 'glass-on-light text-[#18221c]',
-      ]}
+      class="neu-nav sticky top-0 z-50 w-full text-[#111518]"
     >
       <div class="w-full px-6 sm:px-10 lg:px-14 h-20 flex items-center justify-between gap-4">
         <!-- Typographic Wordmark -->
-        <a href="/" class="flex items-baseline gap-2 group shrink-0">
-          <span class="font-bold text-lg tracking-tight">Thuril</span>
-          <span class="text-xs font-medium opacity-75 hidden sm:inline" data-i18n="nav.brandSub">Catatan Magang</span>
+        <a href="/" class="flex items-baseline gap-2 shrink-0">
+          <span class="font-bold text-lg tracking-tight text-[#111518]">Thuril</span>
+          <span class="text-xs font-medium text-[#4c5663] hidden sm:inline" data-i18n="nav.brandSub">Portofolio</span>
         </a>
 
-        <!-- Center Liquid Glass Nav Pill with Click-Triggered Sliding Indicator -->
+        <!-- Center Neumorphic Inset Nav Pill with Click-Triggered Sliding Indicator -->
         <nav
           id="desktop-nav"
-          class="liquid-glass-pill hidden md:flex relative items-center gap-1 p-1 rounded-full"
+          class="neu-inset hidden md:flex relative items-center gap-1 p-1.5 rounded-full"
           aria-label="Navigasi utama"
         >
           <span
             id="nav-slider"
             aria-hidden="true"
-            class="absolute top-1 bottom-1 left-0 rounded-full bg-white shadow-sm pointer-events-none opacity-0 transition-[transform,width,opacity,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            class="absolute top-1.5 bottom-1.5 left-0 rounded-full bg-[#111518] shadow-sm pointer-events-none opacity-0 transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
           ></span>
           {navLinks.map(({ href, label, i18nKey }) => {
             const active = isActive(href);
@@ -83,7 +80,7 @@ const isActive = (href: string) => {
                 data-i18n={i18nKey}
                 class:list={[
                   'relative z-10 px-4 py-2 rounded-full text-xs font-semibold tracking-wide transition-colors duration-200',
-                  active ? 'text-[#1f4e78]' : 'opacity-85 hover:opacity-100',
+                  active ? 'text-white' : 'text-[#4c5663] hover:text-[#111518]',
                 ]}
               >
                 {label}
@@ -92,24 +89,24 @@ const isActive = (href: string) => {
           })}
         </nav>
 
-        <!-- Right Controls: Sliding ID/EN Language Toggle + Mobile Menu -->
-        <div class="flex items-center gap-2.5 shrink-0">
+        <!-- Right Controls: Neumorphic Sliding ID/EN Toggle + Mobile Menu -->
+        <div class="flex items-center gap-3 shrink-0">
           <div
             id="lang-switch"
             role="group"
             aria-label="Pilih bahasa"
-            class="liquid-glass-pill relative inline-grid grid-cols-2 items-center p-1 rounded-full select-none"
+            class="neu-inset relative inline-grid grid-cols-2 items-center p-1 rounded-full select-none"
           >
             <span
               id="lang-slider"
               aria-hidden="true"
-              class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-white shadow-xs pointer-events-none transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              class="absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-[#111518] shadow-xs pointer-events-none transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
             ></span>
             <button
               type="button"
               data-set-lang="id"
               aria-pressed="true"
-              class="relative z-10 px-3 py-1.5 rounded-full text-xs font-bold tracking-wider transition-colors cursor-pointer"
+              class="relative z-10 px-3 py-1.5 rounded-full text-xs font-bold tracking-wider transition-colors cursor-pointer text-white"
             >
               ID
             </button>
@@ -117,7 +114,7 @@ const isActive = (href: string) => {
               type="button"
               data-set-lang="en"
               aria-pressed="false"
-              class="relative z-10 px-3 py-1.5 rounded-full text-xs font-bold tracking-wider transition-colors cursor-pointer"
+              class="relative z-10 px-3 py-1.5 rounded-full text-xs font-bold tracking-wider transition-colors cursor-pointer text-[#4c5663]"
             >
               EN
             </button>
@@ -126,7 +123,7 @@ const isActive = (href: string) => {
           <button
             id="mobile-menu-btn"
             type="button"
-            class="liquid-glass-pill md:hidden p-2.5 rounded-full transition-colors"
+            class="neu-btn md:hidden p-2.5 rounded-full text-[#111518]"
             aria-label="Buka menu navigasi"
             aria-expanded="false"
           >
@@ -139,17 +136,17 @@ const isActive = (href: string) => {
       <!-- Mobile Menu with Smooth Slide Animation -->
       <nav
         id="mobile-menu"
-        class="mobile-menu-panel md:hidden overflow-hidden max-h-0 opacity-0 transition-[max-height,opacity] duration-300 ease-out shadow-xl"
+        class="md:hidden overflow-hidden max-h-0 opacity-0 bg-[#dce0e7] transition-[max-height,opacity] duration-300 ease-out"
         aria-label="Navigasi mobile"
       >
-        <div class="px-6 py-4 space-y-1.5 border-t border-white/20">
+        <div class="px-6 py-4 space-y-2 border-t border-[#c5cbd6]">
           {navLinks.map(({ href, label, i18nKey }) => (
             <a
               href={href}
               data-mobile-link
               data-href={href}
               data-i18n={i18nKey}
-              class="block px-4 py-3 rounded-full text-sm font-semibold transition-colors"
+              class="block px-4 py-3 rounded-xl text-sm font-semibold transition-all"
             >
               {label}
             </a>
@@ -158,20 +155,21 @@ const isActive = (href: string) => {
       </nav>
     </header>
 
-    <main class:list={['flex-1 w-full', !fullBleedHero && 'pt-20']}>
+    <main class="flex-1 w-full">
       <slot />
     </main>
 
-    <footer class="w-full border-t border-[#dce4dc] bg-white mt-16">
-      <div class="w-full px-6 sm:px-10 lg:px-14 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+    <footer class="w-full mt-20 px-6 sm:px-10 lg:px-14 pb-10">
+      <div class="border-t border-[#111518]/12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#4c5663]">
         <p>
           &copy; {new Date().getFullYear()}{' '}
-          <span data-i18n="footer.copy">Muhammad Fauqo Thuril Aqli &middot; Magang di Kumtura Digital Solution.</span>
+          <span data-i18n="footer.copy">Muhammad Fauqo Thuril Aqli &middot; Portofolio &amp; Blog Magang.</span>
         </p>
-        <div class="flex items-center gap-6 font-medium text-sm">
-          <a href="/logbook" data-i18n="nav.logbook" class="hover:text-[#1f4e78] transition-colors">Logbook</a>
-          <a href="/dokumentasi" data-i18n="nav.docs" class="hover:text-[#1f4e78] transition-colors">Dokumentasi</a>
-          <a href="/tentang" data-i18n="nav.about" class="hover:text-[#1f4e78] transition-colors">Tentang</a>
+        <div class="flex items-center gap-6 font-semibold text-sm">
+          <a href="/blog-magang" data-i18n="nav.blogMagang" class="hover:text-[#111518] transition-colors">Blog Magang</a>
+          <a href="/logbook" data-i18n="nav.logbook" class="hover:text-[#111518] transition-colors">Logbook</a>
+          <a href="/dokumentasi" data-i18n="nav.docs" class="hover:text-[#111518] transition-colors">Dokumentasi</a>
+          <a href="/tentang" data-i18n="nav.about" class="hover:text-[#111518] transition-colors">Tentang</a>
         </div>
       </div>
     </footer>
@@ -194,31 +192,19 @@ const isActive = (href: string) => {
         return pathname.startsWith(href);
       };
 
-      const isOnLightSurface = () => {
-        const hero = document.getElementById('hero-section');
-        if (!hero) return true;
-        const rect = hero.getBoundingClientRect();
-        return rect.bottom <= 88;
-      };
-
       const syncLangToggleVisual = (lang: Lang) => {
         const slider = document.getElementById('lang-slider');
         const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-set-lang]'));
-        const light = isOnLightSurface();
 
         if (slider) {
           slider.style.transform = lang === 'en' ? 'translateX(100%)' : 'translateX(0%)';
-          slider.classList.toggle('bg-[#1f4e78]', light);
-          slider.classList.toggle('bg-white', !light);
         }
 
         buttons.forEach((btn) => {
           const active = btn.dataset.setLang === lang;
           btn.setAttribute('aria-pressed', String(active));
-          btn.classList.toggle('text-white', active && light);
-          btn.classList.toggle('text-[#1f4e78]', active && !light);
-          btn.classList.toggle('opacity-80', !active);
-          btn.classList.toggle('opacity-100', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('text-[#4c5663]', !active);
         });
       };
 
@@ -245,47 +231,10 @@ const isActive = (href: string) => {
         window.dispatchEvent(new CustomEvent('langchange', { detail: { lang } }));
       };
 
-      const syncGlassTheme = () => {
-        const header = document.getElementById('site-header');
-        const slider = document.getElementById('nav-slider');
-        if (!header) return;
-
-        const light = isOnLightSurface();
-        header.classList.toggle('glass-on-light', light);
-        header.classList.toggle('text-[#18221c]', light);
-        header.classList.toggle('text-white', !light);
-
-        if (slider) {
-          slider.classList.toggle('bg-[#1f4e78]', light);
-          slider.classList.toggle('bg-white', !light);
-        }
-
-        const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
-        const mobileLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-mobile-link]'));
-        const pathname = window.location.pathname;
-
-        links.forEach((link) => {
-          const active = matchPath(link.dataset.href ?? '', pathname);
-          link.classList.toggle('text-white', active && light);
-          link.classList.toggle('text-[#1f4e78]', active && !light);
-          link.classList.toggle('opacity-85', !active);
-          link.classList.toggle('opacity-100', active);
-        });
-
-        mobileLinks.forEach((link) => {
-          const active = matchPath(link.dataset.href ?? '', pathname);
-          link.classList.toggle('bg-[#1f4e78]', active && light);
-          link.classList.toggle('bg-white', active && !light);
-          link.classList.toggle('text-white', active && light);
-          link.classList.toggle('text-[#1f4e78]', active && !light);
-        });
-
-        syncLangToggleVisual(getSavedLang());
-      };
-
       const updateNavSlider = (animate = true, forcedTarget?: HTMLAnchorElement) => {
         const slider = document.getElementById('nav-slider');
         const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
+        const mobileLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-mobile-link]'));
         const pathname = window.location.pathname;
 
         const activeLink =
@@ -299,13 +248,10 @@ const isActive = (href: string) => {
           slider.style.transform = `translateX(${activeLink.offsetLeft}px)`;
           slider.style.opacity = '1';
 
-          const light = isOnLightSurface();
           links.forEach((link) => {
             const isTarget = link === activeLink;
-            link.classList.toggle('text-white', isTarget && light);
-            link.classList.toggle('text-[#1f4e78]', isTarget && !light);
-            link.classList.toggle('opacity-85', !isTarget);
-            link.classList.toggle('opacity-100', isTarget);
+            link.classList.toggle('text-white', isTarget);
+            link.classList.toggle('text-[#4c5663]', !isTarget);
           });
 
           if (!animate) {
@@ -313,6 +259,14 @@ const isActive = (href: string) => {
             slider.style.transition = '';
           }
         }
+
+        mobileLinks.forEach((link) => {
+          const active = matchPath(link.dataset.href ?? '', pathname);
+          link.classList.toggle('bg-[#111518]', active);
+          link.classList.toggle('text-white', active);
+          link.classList.toggle('neu-btn', !active);
+          link.classList.toggle('text-[#111518]', !active);
+        });
       };
 
       const closeMobileMenu = () => {
@@ -379,7 +333,6 @@ const isActive = (href: string) => {
           }
         });
 
-        window.addEventListener('scroll', syncGlassTheme, { passive: true });
         window.addEventListener('resize', () => updateNavSlider(false));
         document.fonts?.ready.then(() => updateNavSlider(false));
       };
@@ -387,7 +340,6 @@ const isActive = (href: string) => {
       let firstLoad = true;
       document.addEventListener('astro:page-load', () => {
         bindEventsOnce();
-        syncGlassTheme();
         applyLanguage(getSavedLang());
         updateNavSlider(!firstLoad);
         closeMobileMenu();

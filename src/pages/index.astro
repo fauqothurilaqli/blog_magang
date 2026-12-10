@@ -1,305 +1,390 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import LogCard from '../components/LogCard.astro';
-import { galleryEn, logbookEn } from '../i18n/translations';
 
-const allLogs = (await getCollection('logbook', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
-);
+const allLogs = await getCollection('logbook', ({ data }) => !data.draft);
+const allPhotos = await getCollection('gallery');
 
-const allPhotos = (await getCollection('gallery')).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
-);
-
-const featuredLogs = allLogs.filter((l) => l.data.featured);
-const importantLogs = featuredLogs.length > 0 ? featuredLogs : allLogs.slice(0, 3);
-const importantImages = new Set(importantLogs.map((l) => l.data.coverImage).filter(Boolean));
-const importantTitles = new Set(importantLogs.map((l) => l.data.title.toLowerCase()));
-
-const latestPhotos = allPhotos
-  .filter(
-    (photo) =>
-      !importantImages.has(photo.data.image) &&
-      !importantTitles.has(photo.data.title.toLowerCase())
-  )
-  .slice(0, 4);
-
-const firstImportant = importantLogs[0];
-const firstImportantEn = firstImportant ? logbookEn[firstImportant.id] : undefined;
-
-const teamMembers = [
-  'Thuril',
-  'Ben',
-  'Timothy',
-  'Jek',
-  'Dwi',
-  'Jeni',
-  'Catur',
-  'Dini',
-  'Kak Dede',
-  'Kak Wira',
-  'Kak Bayu',
-  'Kak Awy',
-  'Kak Yastika',
-  'Kak Yogi',
-];
+const frontendSkills = ['Astro', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'HTML & CSS', 'Page Builder', 'Responsive UI'];
+const workflowSkills = ['Git & GitHub', 'Component Architecture', 'REST API Integration', 'UI Prototyping', 'Team Collaboration'];
 ---
 
-<BaseLayout title="Beranda" fullBleedHero={true}>
-  <!-- Full-Width Hero Section with Background Photo -->
+<BaseLayout
+  title="Portofolio"
+  description="Portofolio pribadi Muhammad Fauqo Thuril Aqli — Web Developer, mahasiswa Universitas Pendidikan Ganesha, dan penulis Blog Magang."
+>
+  <!-- Editorial Studio Portrait Hero -->
   <section
     id="hero-section"
-    class="relative w-full text-white pt-32 sm:pt-36 pb-16 sm:pb-20 overflow-hidden bg-cover bg-center bg-no-repeat"
-    style="background-image: url('/images/hero-bg.jpg');"
+    class="relative w-full min-h-[600px] lg:min-h-[82vh] bg-[#dce0e7] text-[#111518] pt-8 sm:pt-10 pb-8 flex flex-col justify-between overflow-hidden"
   >
-    <!-- Solid subtle scrim overlay for text readability (no gradient) -->
-    <div class="absolute inset-0 bg-[#142638]/45 pointer-events-none" aria-hidden="true"></div>
+    <!-- Giant Architectural Watermark Behind Portrait -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none select-none absolute inset-x-0 bottom-12 sm:bottom-14 flex justify-center overflow-hidden z-0"
+    >
+      <span class="font-extrabold tracking-tighter text-[22vw] sm:text-[18vw] leading-none text-white/55 uppercase">
+        THURIL
+      </span>
+    </div>
 
-    <div class="relative z-10 w-full px-6 sm:px-10 lg:px-14 text-center">
-      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] max-w-4xl mx-auto">
-        <span data-i18n="home.heroTitle1">Catatan Magang di</span>
-        <span class="block text-white/90 font-medium mt-1" data-i18n="home.heroTitle2">Kumtura Digital Solution</span>
-      </h1>
-
-      <p
-        data-i18n="home.heroDesc"
-        class="mt-5 text-sm sm:text-base text-white/90 max-w-2xl mx-auto leading-relaxed"
+    <!-- Centered Studio Portrait (Static, seamlessly blended into #dce0e7) -->
+    <div class="hidden lg:flex pointer-events-none select-none absolute inset-x-0 bottom-0 justify-center z-10">
+      <div
+        class="relative h-[70vh] max-h-[640px] aspect-3/4"
+        style="-webkit-mask-image: linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%);"
       >
-        Jurnal kerja Muhammad Fauqo Thuril Aqli selama Agustus – Desember 2026: mengerjakan page builder, template undangan digital, diskusi tim, dan dokumentasi kegiatan lapangan.
-      </p>
+        <img
+          src="/images/hero-portrait-thuril.jpg"
+          alt="Potret Muhammad Fauqo Thuril Aqli"
+          class="w-full h-full object-contain object-bottom"
+        />
+      </div>
+    </div>
 
-      <!-- 6 Navigation & Summary Cards (Sharp Geometry, Real Facts Only) -->
-      <div class="perspective-stage mt-12 sm:mt-14 grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 xl:flex xl:items-center xl:justify-center xl:gap-5">
-        <!-- Card 1: Awal Perjalanan -->
-        <a
-          href="/logbook/interview-kumtura"
-          class="hero-tilt-l2 flex flex-col justify-between w-full min-h-[156px] xl:w-44 xl:h-44 shrink-0 bg-white text-[#18221c] border border-[#dce4dc] p-4 text-left shadow-md hover:-translate-y-1 transition-transform"
-        >
-          <span class="text-xs font-semibold text-slate-500" data-i18n="home.card1Label">Awal Perjalanan</span>
-          <div>
-            <div class="text-lg xl:text-xl font-bold text-[#1f4e78]" data-i18n="home.card1Title">15 Agustus</div>
-            <p class="text-xs text-slate-600 mt-1" data-i18n="home.card1Sub">Interview awal bersama tim Kumtura</p>
-          </div>
-          <span class="text-xs font-medium text-slate-500" data-i18n="home.card1Foot">Agustus – Des 2026</span>
-        </a>
+    <!-- Main Left / Right Editorial Grid -->
+    <div class="relative z-20 w-full px-6 sm:px-10 lg:px-14 flex-1 grid lg:grid-cols-12 gap-8 items-center py-6 lg:py-8">
+      <!-- Left Editorial Copy -->
+      <div class="lg:col-span-5 space-y-5">
+        <div class="inline-flex items-center gap-2 text-xs font-semibold text-[#4c5663]">
+          <span class="w-0.5 h-3.5 bg-[#111518]" aria-hidden="true"></span>
+          <span data-i18n="porto.role">Web Developer &amp; UI Builder</span>
+        </div>
 
-        <!-- Card 2: Catatan Harian -->
-        <a
-          href="/logbook"
-          class="hero-tilt-l1 flex flex-col justify-between w-full min-h-[156px] xl:w-48 xl:h-44 shrink-0 bg-white text-[#18221c] border border-[#dce4dc] p-4 text-left shadow-md hover:-translate-y-1 transition-transform"
-        >
-          <span class="text-xs font-semibold text-slate-500" data-i18n="home.card2Label">Catatan Harian</span>
-          <div>
-            <div class="text-2xl font-bold text-[#18221c]">
-              {allLogs.length} <span data-i18n="home.card2Unit">Logbook</span>
-            </div>
-            <p class="text-xs text-slate-600 mt-1" data-i18n="home.card2Sub">Tersusun per momen dan bulan</p>
-          </div>
-          <span class="text-xs font-semibold text-[#4f772d]" data-i18n="home.card2Foot">Lihat daftar</span>
-        </a>
+        <h1 class="text-4xl sm:text-5xl xl:text-6xl font-bold tracking-tight leading-[1.06] text-[#111518]">
+          <span data-i18n="porto.heroLine1">Muhammad Fauqo</span>
+          <span class="block text-[#4c5663] mt-1" data-i18n="porto.heroLine2">Thuril Aqli</span>
+        </h1>
 
-        <!-- Card 3: Momen Penting -->
-        <a
-          href={firstImportant ? `/logbook/${firstImportant.id}` : '/logbook'}
-          class="flex flex-col justify-between w-full min-h-[156px] xl:w-52 xl:h-48 shrink-0 bg-white text-[#18221c] border border-[#dce4dc] p-4 xl:p-5 text-left shadow-md hover:-translate-y-1 transition-transform"
-        >
-          <span class="text-xs font-semibold text-slate-500" data-i18n="home.card3Label">Momen Penting</span>
-          <div
-            class="text-base xl:text-lg font-bold leading-snug line-clamp-2"
-            data-id-text={firstImportant?.data.title ?? 'Catatan Terbaru'}
-            data-en-text={firstImportantEn?.title ?? firstImportant?.data.title ?? 'Latest Entry'}
+        <p class="text-sm sm:text-base text-[#4c5663] max-w-md leading-relaxed" data-i18n="porto.heroBio">
+          Mahasiswa Universitas Pendidikan Ganesha yang membangun antarmuka web bersih, sistem page builder, dan produk digital responsif. Konten ini masih dummy dan siap disesuaikan.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3.5 pt-2">
+          <a
+            href="/blog-magang"
+            class="neu-btn-dark px-6 py-3 rounded-full text-xs font-bold tracking-wide"
+            data-i18n="porto.btnBlog"
           >
-            {firstImportant?.data.title ?? 'Catatan Terbaru'}
-          </div>
-          <span
-            class="text-xs font-semibold text-[#1f4e78] truncate"
-            data-id-text={firstImportant?.data.moment ?? 'Logbook'}
-            data-en-text={firstImportantEn?.moment ?? firstImportant?.data.moment ?? 'Logbook'}
+            Masuk ke Blog Magang
+          </a>
+          <a
+            href="#proyek"
+            class="neu-btn px-6 py-3 rounded-full text-[#111518] text-xs font-bold tracking-wide"
+            data-i18n="porto.btnProjects"
           >
-            {firstImportant?.data.moment ?? 'Logbook'}
-          </span>
-        </a>
+            Lihat Proyek
+          </a>
+        </div>
+      </div>
 
-        <!-- Card 4: Di Balik Proyek -->
-        <a
-          href="/tentang"
-          class="flex flex-col justify-between w-full min-h-[156px] xl:w-52 xl:h-48 shrink-0 bg-[#182c1f] text-white border border-white/15 p-4 xl:p-5 text-left shadow-md hover:-translate-y-1 transition-transform"
-        >
-          <span class="text-xs font-semibold text-[#b7d99b]" data-i18n="home.card4Label">Di Balik Proyek</span>
-          <p class="text-xs xl:text-sm font-medium leading-relaxed my-2 text-white/95">
-            <span data-i18n="home.card4Desc1">Fokus pada pengembangan </span>
-            <span class="text-[#b7d99b] font-semibold" data-i18n="home.card4DescHighlight">page builder</span>
-            <span data-i18n="home.card4Desc2"> dan template undangan digital.</span>
-          </p>
-          <span class="text-xs text-white/75" data-i18n="home.card4Foot">Profil &amp; peran</span>
-        </a>
+      <!-- Center Spacer on Desktop for Portrait -->
+      <div class="hidden lg:block lg:col-span-3" aria-hidden="true"></div>
 
-        <!-- Card 5: Galeri Kegiatan -->
-        <a
-          href="/dokumentasi"
-          class="hero-tilt-r1 flex flex-col justify-between w-full min-h-[156px] xl:w-48 xl:h-44 shrink-0 bg-[#1f4e78] border border-white/20 text-white p-4 xl:p-5 text-left shadow-md hover:bg-[#173c5e] transition-colors"
-        >
-          <span class="text-xs font-semibold text-white/75" data-i18n="home.card5Label">Galeri Kegiatan</span>
+      <!-- Right Editorial Info (Current Status + Quick Links) -->
+      <div class="lg:col-span-4 flex flex-col items-start lg:items-end justify-center">
+        <div class="w-full max-w-xs lg:text-right space-y-3.5">
           <div>
-            <div class="text-xl xl:text-2xl font-bold">
-              {allPhotos.length} <span data-i18n="home.card5Unit">Foto</span>
+            <div class="text-[11px] font-semibold text-[#6b7585] mb-0.5" data-i18n="porto.cardLabel">
+              Saat Ini
             </div>
-            <p class="text-xs text-white/80 mt-1" data-i18n="home.card5Sub">Suasana kantor dan tim</p>
+            <div class="text-sm font-bold text-[#111518]" data-i18n="porto.nowValue">
+              Magang di Kumtura Digital Solution
+            </div>
           </div>
-          <span class="text-xs font-semibold text-white" data-i18n="home.card5Foot">Buka galeri</span>
-        </a>
 
-        <!-- Card 6: Tim Magang -->
-        <a
-          href="/tentang"
-          class="hero-tilt-r2 flex flex-col justify-between w-full min-h-[156px] xl:w-44 xl:h-44 shrink-0 bg-white text-[#18221c] border border-[#dce4dc] p-4 text-left shadow-md hover:-translate-y-1 transition-transform"
-        >
-          <span class="text-xs font-semibold text-slate-500" data-i18n="home.card6Label">Tim Magang</span>
+          <div class="neu-divider"></div>
+
           <div>
-            <div class="text-2xl xl:text-3xl font-bold text-[#18221c]">
-              {teamMembers.length} <span data-i18n="home.card6Unit">Orang</span>
+            <div class="text-[11px] font-semibold text-[#6b7585] mb-0.5" data-i18n="porto.focusLabel">
+              Fokus
             </div>
-            <p class="text-xs text-slate-600 mt-1" data-i18n="home.card6Sub">Mentor &amp; rekan satu tim</p>
+            <div class="text-sm font-medium text-[#111518]" data-i18n="porto.focusValue">
+              Frontend Web, Page Builder &amp; Template Undangan
+            </div>
           </div>
-          <span class="text-xs font-medium text-[#4f772d]">Kumtura Digital</span>
+
+          <div class="neu-divider"></div>
+
+          <div>
+            <div class="text-[11px] font-semibold text-[#6b7585] mb-0.5" data-i18n="porto.campusLabel">
+              Kampus
+            </div>
+            <div class="text-sm font-medium text-[#111518]">
+              Universitas Pendidikan Ganesha
+            </div>
+          </div>
+
+          <div class="neu-divider"></div>
+
+          <div>
+            <div class="text-[11px] font-semibold text-[#6b7585] mb-2" data-i18n="porto.socialLabel">
+              Tautan
+            </div>
+            <div class="flex flex-wrap lg:justify-end gap-2 text-xs font-bold text-[#111518]">
+              <a
+                href="https://github.com/fauqothurilaqli"
+                target="_blank"
+                rel="noreferrer"
+                class="neu-btn px-3 py-1.5 rounded-full"
+              >
+                GitHub
+              </a>
+              <a
+                href="mailto:fauqothurilaqli@gmail.com"
+                class="neu-btn px-3 py-1.5 rounded-full"
+              >
+                Email
+              </a>
+              <a href="#kontak" class="neu-btn px-3 py-1.5 rounded-full">
+                LinkedIn
+              </a>
+              <a href="#kontak" class="neu-btn px-3 py-1.5 rounded-full">
+                Instagram
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Portrait (Static) -->
+    <div class="lg:hidden relative z-10 flex justify-center -mb-6 px-6">
+      <div
+        class="relative w-72 sm:w-80 aspect-3/4"
+        style="-webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);"
+      >
+        <img
+          src="/images/hero-portrait-thuril.jpg"
+          alt="Potret Muhammad Fauqo Thuril Aqli"
+          class="w-full h-full object-contain object-bottom"
+        />
+      </div>
+    </div>
+
+    <!-- Bottom Dark Editorial Pill Strip -->
+    <div class="relative z-30 w-full px-6 sm:px-10 lg:px-14">
+      <div class="neu-dark w-full rounded-full text-white/90 px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs font-medium">
+        <span>Bali, Indonesia</span>
+        <span class="hidden sm:inline text-white/75">Universitas Pendidikan Ganesha</span>
+        <a href="#kontak" class="text-white hover:underline underline-offset-4" data-i18n="porto.barRight">
+          Terbuka untuk Kolaborasi
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Team Members Marquee Strip -->
-  <section class="w-full border-b border-[#dce4dc] bg-white py-4 overflow-hidden">
-    <div class="animate-marquee flex items-center gap-10 px-6">
-      {[...teamMembers, ...teamMembers].map((name) => (
-        <div class="inline-flex items-center gap-10 text-slate-600 font-medium text-sm shrink-0">
-          <span>{name}</span>
-          <span class="w-1 h-1 rounded-full bg-[#4f772d]/50" aria-hidden="true"></span>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <!-- Editorial Context Section -->
-  <section class="w-full px-6 sm:px-10 lg:px-14 py-14 sm:py-16 border-b border-[#dce4dc]">
-    <div class="grid lg:grid-cols-12 gap-8 items-start">
-      <div class="lg:col-span-5">
-        <h2
-          data-i18n="home.introTitle"
-          class="text-2xl sm:text-3xl font-bold text-[#18221c] leading-snug"
-        >
-          Apa yang saya kerjakan selama magang di Kumtura Digital Solution
+  <!-- Section 1: Selected Projects (Editorial Index List — No Generic Card Grid) -->
+  <section id="proyek" class="w-full px-6 sm:px-10 lg:px-14 py-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[#111518]/15">
+      <div>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#111518]" data-i18n="porto.projectsTitle">
+          Proyek Pilihan
         </h2>
-      </div>
-      <div class="lg:col-span-7 space-y-4 text-slate-600 text-base leading-relaxed">
-        <p data-i18n="home.introBody">
-          Blog ini saya tulis sebagai catatan pribadi selama menjalani magang dari Universitas Pendidikan Ganesha di Kumtura Digital Solution. Sebagian besar pekerjaan saya berfokus pada pengembangan page builder dan pembuatan template undangan digital, disertai sesi diskusi integrasi tim dan uji langsung produk di lapangan.
+        <p class="text-sm sm:text-base text-[#4c5663] mt-1.5" data-i18n="porto.projectsSub">
+          Catatan proyek web yang sedang dibangun. Sebagian entri masih placeholder.
         </p>
-        <div class="pt-2">
+      </div>
+      <span class="text-xs font-semibold uppercase tracking-widest text-[#6b7585]">
+        01 / 03
+      </span>
+    </div>
+
+    <div class="divide-y divide-[#111518]/12 border-b border-[#111518]/12">
+      <!-- Project 01 (Live): Blog & Dokumentasi Magang -->
+      <article class="group py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start lg:items-center transition-colors hover:bg-[#d4d9e2]/55 -mx-4 px-4 rounded-xl">
+        <div class="lg:col-span-1 text-xs font-bold tracking-widest text-[#6b7585]">
+          01
+        </div>
+        <div class="lg:col-span-4 space-y-1">
+          <span class="text-xs font-semibold text-[#4c5663] block" data-i18n="porto.p3Tag">
+            Personal &middot; Live
+          </span>
+          <h3 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#111518]">
+            <a href="/blog-magang" class="hover:underline underline-offset-4" data-i18n="porto.p3Title">
+              Blog &amp; Dokumentasi Magang
+            </a>
+          </h3>
+        </div>
+        <div class="lg:col-span-5 space-y-2">
+          <p class="text-sm sm:text-base text-[#4c5663] leading-relaxed" data-i18n="porto.p3Desc">
+            Catatan momen magang dan arsip foto kegiatan selama di Kumtura Digital Solution, dibangun dengan Astro.
+          </p>
+          <p class="text-xs font-semibold text-[#6b7585]">
+            {allLogs.length} Logbook &middot; {allPhotos.length} Foto &middot; Astro &middot; 2026
+          </p>
+        </div>
+        <div class="lg:col-span-2 flex lg:justify-end pt-1 lg:pt-0">
           <a
-            href="/tentang"
-            data-i18n="home.introLink"
-            class="inline-block text-sm font-bold text-[#1f4e78] hover:text-[#4f772d] underline underline-offset-4 transition-colors"
+            href="/blog-magang"
+            data-i18n="porto.p3Link"
+            class="neu-btn-dark px-5 py-2.5 rounded-full text-xs font-bold tracking-wide"
           >
-            Baca profil lengkap dan peran magang
+            Buka Blog Magang
           </a>
+        </div>
+      </article>
+
+      <!-- Project 02 (Placeholder): Studio Page Builder -->
+      <article class="py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start lg:items-center transition-colors hover:bg-[#d4d9e2]/55 -mx-4 px-4 rounded-xl">
+        <div class="lg:col-span-1 text-xs font-bold tracking-widest text-[#6b7585]">
+          02
+        </div>
+        <div class="lg:col-span-4 space-y-1">
+          <span class="text-xs font-semibold text-[#6b7585] block" data-i18n="porto.p1Tag">
+            Web App &middot; Placeholder
+          </span>
+          <h3 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#111518]" data-i18n="porto.p1Title">
+            Studio Page Builder
+          </h3>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="text-sm sm:text-base text-[#4c5663] leading-relaxed" data-i18n="porto.p1Desc">
+            Editor halaman visual berbasis blok komponen untuk menyusun layout web tanpa menulis ulang kode dari awal.
+          </p>
+        </div>
+        <div class="lg:col-span-2 flex lg:justify-end pt-1 lg:pt-0">
+          <span
+            class="text-xs font-semibold uppercase tracking-wider text-[#6b7585] border border-[#111518]/15 px-3.5 py-1.5 rounded-full"
+            data-i18n="porto.statusSoon"
+          >
+            Segera
+          </span>
+        </div>
+      </article>
+
+      <!-- Project 03 (Placeholder): Digital Invitation Templates -->
+      <article class="py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start lg:items-center transition-colors hover:bg-[#d4d9e2]/55 -mx-4 px-4 rounded-xl">
+        <div class="lg:col-span-1 text-xs font-bold tracking-widest text-[#6b7585]">
+          03
+        </div>
+        <div class="lg:col-span-4 space-y-1">
+          <span class="text-xs font-semibold text-[#6b7585] block" data-i18n="porto.p2Tag">
+            Template &middot; Placeholder
+          </span>
+          <h3 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#111518]" data-i18n="porto.p2Title">
+            Koleksi Template Undangan Digital
+          </h3>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="text-sm sm:text-base text-[#4c5663] leading-relaxed" data-i18n="porto.p2Desc">
+            Kumpulan template undangan web responsif yang rapi di ponsel dan mudah disesuaikan untuk tiap acara.
+          </p>
+        </div>
+        <div class="lg:col-span-2 flex lg:justify-end pt-1 lg:pt-0">
+          <span
+            class="text-xs font-semibold uppercase tracking-wider text-[#6b7585] border border-[#111518]/15 px-3.5 py-1.5 rounded-full"
+            data-i18n="porto.statusSoon"
+          >
+            Segera
+          </span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Section 2: Skills & Stack (Clean Editorial Spec Sheet) -->
+  <section class="w-full px-6 sm:px-10 lg:px-14 py-14">
+    <div class="grid lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-4">
+        <h2 class="text-3xl font-bold tracking-tight text-[#111518]" data-i18n="porto.skillsTitle">
+          Keahlian &amp; Teknologi
+        </h2>
+        <p class="text-sm sm:text-base text-[#4c5663] mt-2 leading-relaxed" data-i18n="porto.skillsSub">
+          Stack dan alat kerja yang saya gunakan sehari-hari dalam pengembangan web.
+        </p>
+      </div>
+
+      <div class="lg:col-span-8 grid sm:grid-cols-2 gap-10">
+        <div class="border-t border-[#111518]/15 pt-5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#6b7585] mb-4" data-i18n="porto.skillCol1">
+            Frontend &amp; Antarmuka
+          </h3>
+          <ul class="divide-y divide-[#111518]/10">
+            {frontendSkills.map((skill) => (
+              <li class="py-2.5 text-sm sm:text-base font-medium text-[#111518]">
+                {skill}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="border-t border-[#111518]/15 pt-5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#6b7585] mb-4" data-i18n="porto.skillCol2">
+            Alur Kerja &amp; Kolaborasi
+          </h3>
+          <ul class="divide-y divide-[#111518]/10">
+            {workflowSkills.map((skill) => (
+              <li class="py-2.5 text-sm sm:text-base font-medium text-[#111518]">
+                {skill}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Momen Penting Section -->
-  <section class="w-full px-6 sm:px-10 lg:px-14 py-14 border-b border-[#dce4dc]">
-    <div class="flex items-end justify-between gap-4 mb-8">
-      <div>
-        <h2 class="text-3xl sm:text-4xl font-bold text-[#18221c]" data-i18n="home.momentsTitle">Momen Penting</h2>
-        <p class="text-sm sm:text-base text-slate-500 mt-1" data-i18n="home.momentsSub">
-          Catatan momen yang paling berkesan selama magang.
+  <!-- Section 3: Dedicated Banner to Enter Blog Magang -->
+  <section class="w-full px-6 sm:px-10 lg:px-14 py-10">
+    <div class="neu-dark rounded-2xl text-white p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+      <div class="max-w-2xl space-y-3">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug" data-i18n="porto.bannerTitle">
+          Ingin melihat keseharian &amp; dokumentasi magang saya?
+        </h2>
+        <p class="text-sm sm:text-base text-[#d8dbe2] leading-relaxed" data-i18n="porto.bannerSub">
+          Lihat catatan momen per bulan, foto dokumentasi tim, dan pengalaman kerja saya di Kumtura Digital Solution.
         </p>
       </div>
-      <a
-        href="/logbook"
-        data-i18n="home.momentsLink"
-        class="text-sm font-bold text-[#1f4e78] hover:text-[#4f772d] underline underline-offset-4 transition-colors shrink-0"
-      >
-        Lihat semua logbook
-      </a>
-    </div>
-
-    <div
-      class:list={[
-        'grid gap-6',
-        importantLogs.length === 1
-          ? 'grid-cols-1'
-          : importantLogs.length === 2 || importantLogs.length === 4
-            ? 'grid-cols-1 md:grid-cols-2'
-            : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3',
-      ]}
-    >
-      {importantLogs.map((entry) => <LogCard entry={entry} />)}
+      <div class="shrink-0">
+        <a
+          href="/blog-magang"
+          data-i18n="porto.bannerBtn"
+          class="inline-block px-6 py-3 rounded-full bg-[#dce0e7] text-[#111518] text-sm font-bold hover:bg-white transition-colors"
+        >
+          Masuk ke Blog Magang
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- Documentation Preview Section -->
-  <section class="w-full px-6 sm:px-10 lg:px-14 py-14">
-    <div class="flex items-end justify-between gap-4 mb-8">
-      <div>
-        <h2 class="text-3xl sm:text-4xl font-bold text-[#18221c]" data-i18n="home.docsTitle">Dokumentasi Kegiatan</h2>
-        <p class="text-sm sm:text-base text-slate-500 mt-1" data-i18n="home.docsSub">
-          Potret suasana kerja, diskusi, dan kebersamaan tim.
+  <!-- Section 4: Contact (Editorial Link Index) -->
+  <section id="kontak" class="w-full px-6 sm:px-10 lg:px-14 pt-12 pb-4">
+    <div class="grid lg:grid-cols-12 gap-8 items-start border-t border-[#111518]/15 pt-12">
+      <div class="lg:col-span-5">
+        <h2 class="text-3xl font-bold tracking-tight text-[#111518]" data-i18n="porto.contactTitle">Kontak</h2>
+        <p class="text-sm sm:text-base text-[#4c5663] mt-2 leading-relaxed" data-i18n="porto.contactSub">
+          Terbuka untuk diskusi proyek web atau kolaborasi.
         </p>
       </div>
-      <a
-        href="/dokumentasi"
-        data-i18n="home.docsLink"
-        class="text-sm font-bold text-[#1f4e78] hover:text-[#4f772d] underline underline-offset-4 transition-colors shrink-0"
-      >
-        Buka semua foto
-      </a>
-    </div>
 
-    <div
-      class:list={[
-        'grid gap-6',
-        latestPhotos.length <= 3
-          ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
-          : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4',
-      ]}
-    >
-      {latestPhotos.map((photo) => {
-        const photoEn = galleryEn[photo.id];
-        return (
-          <a
-            href="/dokumentasi"
-            class="group bg-[#f4f6f4] rounded-none border border-[#dce4dc] hover:border-[#1f4e78] transition-colors overflow-hidden flex flex-col"
-          >
-            <div class="aspect-4/3 overflow-hidden bg-[#e4ece4]">
-              <img
-                src={photo.data.image}
-                alt={photo.data.title}
-                loading="lazy"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-              />
-            </div>
-            <div class="p-4 bg-[#182c1f] text-white">
-              <span
-                class="text-xs font-medium text-[#b7d99b] block"
-                data-id-text={photo.data.moment}
-                data-en-text={photoEn?.moment ?? photo.data.moment}
-              >
-                {photo.data.moment}
-              </span>
-              <p
-                class="text-base font-bold line-clamp-1 mt-0.5"
-                data-id-text={photo.data.title}
-                data-en-text={photoEn?.title ?? photo.data.title}
-              >
-                {photo.data.title}
-              </p>
-            </div>
-          </a>
-        );
-      })}
+      <div class="lg:col-span-7 divide-y divide-[#111518]/12 border-t lg:border-t-0 border-b border-[#111518]/12">
+        <a
+          href="mailto:fauqothurilaqli@gmail.com"
+          class="py-4 flex items-center justify-between gap-4 hover:text-[#4c5663] transition-colors"
+        >
+          <span class="text-xs font-semibold uppercase tracking-wider text-[#6b7585]">Email</span>
+          <span class="text-sm sm:text-base font-semibold text-[#111518] break-all">fauqothurilaqli@gmail.com</span>
+        </a>
+
+        <a
+          href="https://github.com/fauqothurilaqli"
+          target="_blank"
+          rel="noreferrer"
+          class="py-4 flex items-center justify-between gap-4 hover:text-[#4c5663] transition-colors"
+        >
+          <span class="text-xs font-semibold uppercase tracking-wider text-[#6b7585]">GitHub</span>
+          <span class="text-sm sm:text-base font-semibold text-[#111518]">@fauqothurilaqli</span>
+        </a>
+
+        <a
+          href="/tentang"
+          class="py-4 flex items-center justify-between gap-4 hover:text-[#4c5663] transition-colors"
+        >
+          <span class="text-xs font-semibold uppercase tracking-wider text-[#6b7585]">Profil</span>
+          <span class="text-sm sm:text-base font-semibold text-[#111518]" data-i18n="nav.about">Tentang</span>
+        </a>
+      </div>
     </div>
   </section>
 </BaseLayout>
