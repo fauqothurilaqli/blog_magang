@@ -99,7 +99,11 @@ const formattedDateEn = new Intl.DateTimeFormat('en-US', {
           <img src={coverImage} alt={coverAlt ?? title} class="w-full max-h-[540px] object-cover rounded-xl" />
         </div>
         {coverAlt && (
-          <figcaption class="text-sm text-[#4c5663] px-3 pt-3 pb-1">
+          <figcaption
+            class="text-sm text-[#4c5663] px-3 pt-3 pb-1"
+            data-id-text={coverAlt}
+            data-en-text={en?.coverAlt ?? coverAlt}
+          >
             {coverAlt}
           </figcaption>
         )}
@@ -107,9 +111,19 @@ const formattedDateEn = new Intl.DateTimeFormat('en-US', {
     )}
 
     <div class="neu-raised rounded-3xl p-7 sm:p-10 lg:p-12">
-      <div class="prose prose-slate prose-lg max-w-none prose-headings:font-bold prose-headings:text-[#111518] prose-img:rounded-2xl">
+      <div
+        data-lang-block="id"
+        class="prose prose-slate prose-lg max-w-none prose-headings:font-bold prose-headings:text-[#111518] prose-img:rounded-2xl"
+      >
         <Content />
       </div>
+      {en?.bodyHtml && (
+        <div
+          data-lang-block="en"
+          class="hidden prose prose-slate prose-lg max-w-none prose-headings:font-bold prose-headings:text-[#111518] prose-img:rounded-2xl"
+          set:html={en.bodyHtml}
+        />
+      )}
     </div>
   </article>
 </BaseLayout>

@@ -293,14 +293,52 @@ export const uiTranslations: Record<Lang, Record<string, string>> = {
 
 export const logbookEn: Record<
   string,
-  { title: string; description: string; moment: string; category: string }
+  {
+    title: string;
+    description: string;
+    moment: string;
+    category: string;
+    coverAlt: string;
+    bodyHtml: string;
+  }
 > = {
+  'wfc-integrasi': {
+    title: 'Work From Cafe for System Integration',
+    description:
+      'Work From Cafe session with teammates to complete system integration, align data flow, and test features together.',
+    moment: 'WFC Integration',
+    category: 'Development',
+    coverAlt: 'Work From Cafe session with teammates working on system integration',
+    bodyHtml: `
+      <h2>Moment Summary</h2>
+      <p>A Work From Cafe (WFC) session with teammates to focus on integrating different parts of the application in a relaxed, collaborative setting.</p>
+      <h2>What Took Place</h2>
+      <ul>
+        <li>Aligned feature integration directly with teammates on the spot.</li>
+        <li>Checked data flow and verified that the interface behaved as expected.</li>
+        <li>Ran quick tests while discussing and fixing issues together as they came up.</li>
+      </ul>
+      <h2>Additional Documentation</h2>
+      <p><img src="/images/wfc-integrasi-2.jpg" alt="Focused on integration work at the laptop during WFC" /></p>
+    `,
+  },
   'diskusi-backend-frontend': {
     title: 'Backend & Frontend Integration Discussion',
     description:
       'Technical discussion between backend and frontend teams to align data structures, API endpoints, and application integration flow.',
     moment: 'System Integration',
     category: 'Development',
+    coverAlt: 'Backend and frontend team discussion session on system integration',
+    bodyHtml: `
+      <h2>Moment Summary</h2>
+      <p>During this session, the backend and frontend teams met for a technical discussion to align server-side data and the user interface directly.</p>
+      <h2>Topics Covered</h2>
+      <ul>
+        <li>Aligned payload formats, JSON response structures, and the list of API endpoints needed by the frontend.</li>
+        <li>Reviewed code together on screen to keep data flow consistent and reduce integration errors.</li>
+        <li>Addressed <em>edge cases</em>, data validation, and shared integration testing steps.</li>
+      </ul>
+    `,
   },
   'kunjungan-dosen-pendamping': {
     title: 'Second Supervising Lecturer Visit',
@@ -308,6 +346,17 @@ export const logbookEn: Record<
       'The second visit from our supervising lecturer to review internship progress and take a group photo with the entire team.',
     moment: 'Second Visit',
     category: 'Documentation',
+    coverAlt: 'Group photo during the supervising lecturer visit at the internship office',
+    bodyHtml: `
+      <h2>Moment Summary</h2>
+      <p>Our supervising lecturer visited the internship office to review ongoing progress, speak with field supervisors, and catch up with the entire team.</p>
+      <h2>What Took Place</h2>
+      <ul>
+        <li>Brief discussion covering completed work and lessons learned during the internship.</li>
+        <li>Evaluation and feedback from the supervising lecturer on internship execution and report preparation.</li>
+        <li>Group photo session with the internship team and supervising lecturer.</li>
+      </ul>
+    `,
   },
   'diskusi-owner-kumtura': {
     title: 'Discussion Session with Kumtura Digital Solution Owner',
@@ -315,6 +364,17 @@ export const logbookEn: Record<
       'Direct discussion with the owner of Kumtura Digital Solution covering project direction, product feedback, and team evaluation.',
     moment: 'Owner Discussion',
     category: 'Meetings & Collaboration',
+    coverAlt: 'Discussion session with the owner of Kumtura Digital Solution',
+    bodyHtml: `
+      <h2>Moment Summary</h2>
+      <p>The internship team joined a direct discussion with the owner of <strong>Kumtura Digital Solution</strong> to review ongoing project progress, align product requirements, and receive strategic direction.</p>
+      <h2>Topics Covered</h2>
+      <ul>
+        <li>Review of project development progress with the team and owner.</li>
+        <li>Feedback on feature flow, user experience, and task priorities.</li>
+        <li>Technical evaluation and next steps toward project completion.</li>
+      </ul>
+    `,
   },
   'marketing-lapangan-aplikasi': {
     title: 'Field Marketing & Live App Onboarding',
@@ -322,6 +382,17 @@ export const logbookEn: Record<
       'Interns went directly into the field to run marketing activities, introduce the product, and guide users through using the app.',
     moment: 'Field Marketing',
     category: 'Field & Product',
+    coverAlt: 'Interns conducting field marketing and live app demonstrations',
+    bodyHtml: `
+      <h2>Moment Summary</h2>
+      <p>Interns went directly into the field to carry out marketing activities while guiding prospective users through trying and understanding the application.</p>
+      <h2>Activities</h2>
+      <ul>
+        <li>Introduced the app's main features and benefits directly to prospective users on site.</li>
+        <li>Demonstrated how to use the application step by step on users' own devices.</li>
+        <li>Collected direct questions, responses, and user feedback to inform product improvements and marketing strategy.</li>
+      </ul>
+    `,
   },
   'diskusi-bersama-mentor': {
     title: 'Project Discussion Session with Mentor',
@@ -329,6 +400,17 @@ export const logbookEn: Record<
       'Hands-on discussion with our mentor reviewing workflow, current progress, and next development priorities.',
     moment: 'Mentor Discussion',
     category: 'Meetings & Collaboration',
+    coverAlt: 'Discussion session with our mentor regarding the ongoing project',
+    bodyHtml: `
+      <h2>Moment Summary</h2>
+      <p>The team held a direct discussion with our mentor to review project details, check current progress, and agree on the next development steps.</p>
+      <h2>Topics Covered</h2>
+      <ul>
+        <li>Review of features and workflow for the project currently being built.</li>
+        <li>Direct technical guidance and feedback from the mentor to resolve blockers.</li>
+        <li>Division of team focus so project milestones stay on schedule.</li>
+      </ul>
+    `,
   },
   'kunjungan-pertama-dosen': {
     title: 'First Supervising Lecturer Visit',
@@ -336,6 +418,19 @@ export const logbookEn: Record<
       'First visit from our supervising lecturer for initial monitoring, alignment with field supervisors, and a team photo.',
     moment: 'First Visit',
     category: 'Documentation',
+    coverAlt: 'Group photo during the first supervising lecturer visit at the internship office',
+    bodyHtml: `
+      <h2>Moment Summary</h2>
+      <p>The first visit from our supervising lecturer to monitor early adaptation, discuss the internship plan, and take a group photo with the team.</p>
+      <h2>What Took Place</h2>
+      <ul>
+        <li>Introductions and initial discussion with field supervisors and team members.</li>
+        <li>Check-in on readiness and activity targets for the internship period.</li>
+        <li>Group photo session at the internship location.</li>
+      </ul>
+      <h2>Additional Documentation</h2>
+      <p><img src="/images/kunjungan-pertama-dosen-2.jpg" alt="Discussion with the supervising lecturer and field supervisors during the first visit" /></p>
+    `,
   },
   'interview-kumtura': {
     title: 'Interview Session with Kumtura Digital Solution Team',
@@ -343,6 +438,17 @@ export const logbookEn: Record<
       'Online Google Meet interview with the Kumtura Digital Solution team as the first step before starting the internship.',
     moment: 'Internship Interview',
     category: 'Selection & Kickoff',
+    coverAlt: 'Online interview session with the Kumtura Digital Solution team via Google Meet',
+    bodyHtml: `
+      <h2>Moment Summary</h2>
+      <p>The first step before officially starting the internship: an online interview via Google Meet with the <strong>Kumtura Digital Solution</strong> team and fellow student applicants.</p>
+      <h2>Topics Covered</h2>
+      <ul>
+        <li>Personal introductions, technical backgrounds, and each participant's areas of interest.</li>
+        <li>Overview of <strong>Kumtura Digital Solution</strong>, work culture, and the projects planned for the internship.</li>
+        <li>Q&amp;A session on practical arrangements and the internship start schedule.</li>
+      </ul>
+    `,
   },
 };
 

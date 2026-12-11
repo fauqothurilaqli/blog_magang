@@ -225,6 +225,10 @@ const isActive = (href: string) => {
           el.textContent = lang === 'en' ? (el.dataset.enText ?? '') : (el.dataset.idText ?? '');
         });
 
+        document.querySelectorAll<HTMLElement>('[data-lang-block]').forEach((el) => {
+          el.classList.toggle('hidden', el.dataset.langBlock !== lang);
+        });
+
         syncLangToggleVisual(lang);
         updateNavSlider(false);
 
