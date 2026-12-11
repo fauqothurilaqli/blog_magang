@@ -15,7 +15,7 @@ export const uiTranslations: Record<Lang, Record<string, string>> = {
     'porto.heroLine1': 'Muhammad Fauqo',
     'porto.heroLine2': 'Thuril Aqli',
     'porto.heroBio':
-      'Mahasiswa Universitas Pendidikan Ganesha yang membangun antarmuka web bersih, sistem page builder, dan produk digital responsif. Konten ini masih dummy dan siap disesuaikan.',
+      'Mahasiswa Universitas Pendidikan Ganesha yang fokus pada pengembangan frontend web. Saat ini menjalani magang di Kumtura Digital Solution mengerjakan page builder dan template undangan digital.',
     'porto.btnBlog': 'Masuk ke Blog Magang',
     'porto.btnProjects': 'Lihat Proyek',
     'porto.cardLabel': 'Saat Ini',
@@ -27,7 +27,7 @@ export const uiTranslations: Record<Lang, Record<string, string>> = {
     'porto.barRight': 'Terbuka untuk Kolaborasi',
 
     'porto.projectsTitle': 'Proyek Pilihan',
-    'porto.projectsSub': 'Catatan proyek web yang sedang dibangun. Sebagian entri masih placeholder.',
+    'porto.projectsSub': 'Beberapa pekerjaan web yang sudah berjalan dan yang sedang dalam tahap pengembangan.',
     'porto.p1Tag': 'Web App · Placeholder',
     'porto.p1Title': 'Studio Page Builder',
     'porto.p1Desc': 'Editor halaman visual berbasis blok komponen untuk menyusun layout web tanpa menulis ulang kode dari awal.',
@@ -159,7 +159,7 @@ export const uiTranslations: Record<Lang, Record<string, string>> = {
     'porto.heroLine1': 'Muhammad Fauqo',
     'porto.heroLine2': 'Thuril Aqli',
     'porto.heroBio':
-      'Student at Universitas Pendidikan Ganesha building clean web interfaces, page builder systems, and responsive digital products. Placeholder copy ready to customize.',
+      'Student at Universitas Pendidikan Ganesha focused on frontend web development. Currently interning at Kumtura Digital Solution, building a page builder and digital invitation templates.',
     'porto.btnBlog': 'Open Internship Blog',
     'porto.btnProjects': 'View Projects',
     'porto.cardLabel': 'Currently',
@@ -171,7 +171,7 @@ export const uiTranslations: Record<Lang, Record<string, string>> = {
     'porto.barRight': 'Open for Collaboration',
 
     'porto.projectsTitle': 'Selected Projects',
-    'porto.projectsSub': 'Web builds and ongoing work. Some entries are placeholders.',
+    'porto.projectsSub': 'Web projects that are live and others currently in progress.',
     'porto.p1Tag': 'Web App · Placeholder',
     'porto.p1Title': 'Studio Page Builder',
     'porto.p1Desc': 'Visual block-based page editor for assembling web layouts without rewriting code from scratch.',
